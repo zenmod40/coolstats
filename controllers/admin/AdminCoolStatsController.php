@@ -679,7 +679,9 @@ class AdminCoolStatsController extends ModuleAdminController
      */
     private function checkAjaxAccess($perm)
     {
-        if ($this->access($perm)) {
+        // PrestaShop 1.7+ : access() ; thirty bees et PrestaShop 1.6 : droits du profil sur l'onglet (tabAccess).
+        $allowed = method_exists($this, 'access') ? $this->access($perm) : !empty($this->tabAccess[$perm]);
+        if ($allowed) {
             return true;
         }
         http_response_code(403);

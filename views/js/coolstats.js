@@ -2156,6 +2156,11 @@
             csRedirectToLogin(r.url);
             return new Promise(function () {}); // stoppe la chaîne
         }
+        // Erreur du serveur (500…) : la dire telle quelle, ce n'est pas une session expirée.
+        if (r.status >= 500) {
+            csToast('Erreur du serveur (' + r.status + ') : l\'action n\'a pas abouti.', 'error');
+            return new Promise(function () {});
+        }
         return r.text().then(function (t) {
             var s = (t || '').replace(/^\s+/, '');
             if (s.charAt(0) === '<') { // HTML reçu au lieu de JSON = page login
