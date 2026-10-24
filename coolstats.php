@@ -176,12 +176,18 @@ class CoolStats extends Module
             if (!$hasTable) {
                 return array('status' => 'warn', 'message' => 'Table ps_connections introuvable (module statsdata désactivé ?)');
             }
-            $hasIndex = (int) $db->getValue("SELECT COUNT(*) FROM information_schema.STATISTICS
+            // Tout index qui commence par date_add convient : le cœur (thirty bees, PrestaShop) en crée déjà un.
+            $indexes = array_column($db->executeS("SELECT DISTINCT INDEX_NAME FROM information_schema.STATISTICS
                 WHERE TABLE_SCHEMA = DATABASE()
                 AND TABLE_NAME = '" . pSQL($p . 'connections') . "'
-                AND INDEX_NAME = 'idx_coolstats_date_add'");
-            if ($hasIndex) {
-                return array('status' => 'ok', 'message' => 'Index déjà présent, rien à faire.');
+                AND COLUMN_NAME = 'date_add' AND SEQ_IN_INDEX = 1") ?: array(), 'INDEX_NAME');
+            $others = array_diff($indexes, array('idx_coolstats_date_add'));
+            if ($others && in_array('idx_coolstats_date_add', $indexes, true)) {
+                $db->execute("ALTER TABLE `{$p}connections` DROP INDEX `idx_coolstats_date_add`");
+                return array('status' => 'ok', 'message' => 'Index « ' . implode(', ', $others) . ' » déjà présent : le doublon créé par CoolStats a été supprimé.');
+            }
+            if ($indexes) {
+                return array('status' => 'ok', 'message' => 'Index sur date_add déjà présent (« ' . implode(', ', $indexes) . ' ») : rien à faire.');
             }
             $tStart = microtime(true);
             $db->execute("ALTER TABLE `{$p}connections` ADD INDEX `idx_coolstats_date_add` (`date_add`)");
@@ -449,14 +455,20 @@ class CoolStats extends Module
     public function getContent()
     {
         $confirmation = '';
+        $confirmationStatus = 'ok';
+        // Onglet ouvert au moment de l'envoi, rouvert au rechargement.
+        $activeTab = (string) Tools::getValue('cs_tab');
+        if (!in_array($activeTab, array('behavior', 'appearance', 'states', 'traffic', 'advanced', 'modules'), true)) {
+            $activeTab = 'behavior';
+        }
 
-        // Action ponctuelle : création de l'index ps_connections (perf trafic)
+        // Action ponctuelle : création de l'index ps_connections (perf trafic).
+        // Le bouton est dans le formulaire de configuration : la configuration n'est pas enregistrée en plus.
         if (Tools::isSubmit('submitCoolStatsCreateIndex')) {
             $res = $this->createConnectionsIndex();
             $confirmation = $res['message'];
-        }
-
-        if (Tools::isSubmit('submitCoolStatsConfig')) {
+            $confirmationStatus = $res['status'];
+        } elseif (Tools::isSubmit('submitCoolStatsConfig')) {
             $brand = trim((string) Tools::getValue('COOLSTATS_BRAND_NAME'));
             Configuration::updateValue('COOLSTATS_BRAND_NAME', $brand !== '' ? $brand : 'CoolStats');
             $visualTheme = (string) Tools::getValue('COOLSTATS_VISUAL_THEME');
@@ -619,6 +631,8 @@ class CoolStats extends Module
             'cs_shop_name'       => Configuration::get('PS_SHOP_NAME'),
             'cs_form_action'     => $_SERVER['REQUEST_URI'],
             'cs_confirmation'    => $confirmation,
+            'cs_confirmation_status' => $confirmationStatus,
+            'cs_active_tab'      => $activeTab,
             'cs_dashboard_link'  => $this->context->link->getAdminLink('AdminCoolStats') . '&lite_display=1',
             'cs_ajax_link'       => $this->context->link->getAdminLink('AdminCoolStats') . '&ajax=1',
             'cs_module_path'     => $this->_path,
@@ -761,10 +775,11 @@ class CoolStats extends Module
 
         $hasIndex = false;
         if ($hasTable) {
+            // Même règle que createConnectionsIndex() : tout index qui commence par date_add.
             $hasIndex = (int) $db->getValue("SELECT COUNT(*) FROM information_schema.STATISTICS
                 WHERE TABLE_SCHEMA = DATABASE()
                 AND TABLE_NAME = '" . pSQL($p . 'connections') . "'
-                AND INDEX_NAME = 'idx_coolstats_date_add'") > 0;
+                AND COLUMN_NAME = 'date_add' AND SEQ_IN_INDEX = 1") > 0;
         }
 
         $statsdataInstalled = Module::isInstalled('statsdata');

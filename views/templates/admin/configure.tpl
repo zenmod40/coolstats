@@ -585,7 +585,7 @@
     {include file="module:coolstats/views/templates/admin/_partials/zm40_update.tpl"}
 
     {* === MESSAGES === *}
-    {if $cs_confirmation}<div class="alert alert-success">{$cs_confirmation}</div>{/if}
+    {if $cs_confirmation}<div class="alert alert-{if $cs_confirmation_status == 'error'}danger{elseif $cs_confirmation_status == 'warn'}warning{else}success{/if}">{$cs_confirmation|escape:'html':'UTF-8'}</div>{/if}
 
     {* === TABS === *}
     <div class="cs-tabs">
@@ -603,6 +603,7 @@
        sauvegarde. La validation est faite côté serveur (casts, clamps, whitelists). *}
     <form method="post" action="{$cs_form_action}" novalidate>
         <input type="hidden" name="submitCoolStatsConfig" value="1">
+        <input type="hidden" name="cs_tab" id="cs-active-tab" value="{$cs_active_tab|escape:'html':'UTF-8'}">
 
         {* === ONGLET ÉTATS === *}
         <div class="cs-tab-content" data-tab-content="states">
@@ -1212,8 +1213,13 @@
             var key = tab.getAttribute('data-tab');
             var panel = document.querySelector('[data-tab-content="' + key + '"]');
             if (panel) panel.classList.add('active');
+            var field = document.getElementById('cs-active-tab');
+            if (field) field.value = key;
         });
     });
+    // Après un envoi, rouvrir l'onglet d'où il est parti.
+    var reopen = document.querySelector('.coolstats-admin .cs-tab[data-tab="{$cs_active_tab|escape:'javascript':'UTF-8'}"]');
+    if (reopen) reopen.click();
 
     // ── Cards de thème visuel : mise à jour de la classe cs-active au clic ──
     document.querySelectorAll('.cs-theme-card input[type="radio"]').forEach(function (input) {
