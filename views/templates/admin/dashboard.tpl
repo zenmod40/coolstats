@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="{$cs_module_path}views/css/themes/_shared.css?v={$cs_asset_ver|escape:'url'}">
     <link rel="stylesheet" href="{$cs_module_path}views/css/themes/{$cs_visual_theme}.css?v={$cs_asset_ver|escape:'url'}">
     <script>(function(){ldelim}
-        var NATIVE_MODE = {ldelim} aurora:'dark', cozy:'light', editorial:'light', brutalist:'light', terminal:'dark' {rdelim};
+        var NATIVE_MODE = {ldelim} aurora:'dark', simple:'light', cozy:'light', editorial:'light', brutalist:'light', terminal:'dark' {rdelim};
         var theme = '{$cs_visual_theme}';
         var savedMode = localStorage.getItem('cs-mode-' + theme);
         var mode = savedMode || NATIVE_MODE[theme] || 'dark';
@@ -173,7 +173,7 @@
             <div class="dropdown" id="cs-theme-picker" data-bs-strategy="fixed">
                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-strategy="fixed" title="Choisir un thème" aria-expanded="false"><i class="bi bi-palette"></i></button>
                 <ul class="dropdown-menu dropdown-menu-end cs-theme-menu">
-                    {foreach from=[['id'=>'aurora','name'=>'Aurora glass'],['id'=>'cozy','name'=>'Cozy'],['id'=>'editorial','name'=>'Editorial'],['id'=>'brutalist','name'=>'Neo-brutalist'],['id'=>'terminal','name'=>'Terminal']] item=th}
+                    {foreach from=[['id'=>'aurora','name'=>'Aurora glass'],['id'=>'simple','name'=>'Simple'],['id'=>'cozy','name'=>'Cozy'],['id'=>'editorial','name'=>'Editorial'],['id'=>'brutalist','name'=>'Neo-brutalist'],['id'=>'terminal','name'=>'Terminal']] item=th}
                         <li><button type="button" class="dropdown-item cs-theme-option{if $cs_visual_theme == $th.id} active{/if}" data-theme="{$th.id}">
                             <i class="bi bi-{if $cs_visual_theme == $th.id}check-circle-fill{else}circle{/if} me-2"></i>{$th.name}
                         </button></li>

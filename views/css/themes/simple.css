@@ -1,0 +1,85 @@
+/* CoolStats — Thème Simple : les codes du back-office PrestaShop (panneaux blancs,
+ * angles de 4 px, cyan PrestaShop), police du système, aucun effet. */
+
+[data-cs-theme="simple"],
+[data-cs-theme="simple"][data-bs-theme="light"] {
+    --cs-bg:            #eff1f2;
+    --cs-bg-card:       #ffffff;
+    --cs-bg-card-hover: #f8fafb;
+    --cs-text:          #363a41;
+    --cs-text-muted:    #5a6f75;
+    --cs-border:        #dbe6e9;
+    --cs-shadow:        0 0 4px rgba(0,0,0,.12);
+    --cs-accent:        #25b9d7;
+    --cs-accent-rgb:    37, 185, 215;
+    --cs-accent-2:      #17788d;
+    --cs-accent-on:     #0b2a31;
+    --cs-accent-2-on:   #ffffff;
+    --cs-accent-hover:  #1e9fba;
+    --cs-accent-text:   #17788d;
+    --cs-success:       #2e9e57;
+    --cs-danger:        #c0392b;
+    --cs-kpi-orders:    #25b9d7; --cs-kpi-orders-rgb:   37, 185, 215;
+    --cs-kpi-revenue:   #2e9e57; --cs-kpi-revenue-rgb:  46, 158,  87;
+    --cs-kpi-items:     #6c868e; --cs-kpi-items-rgb:   108, 134, 142;
+    --cs-kpi-basket:    #17788d; --cs-kpi-basket-rgb:   23, 120, 141;
+    --cs-map-empty:     #dbe6e9;
+    --cs-logo-bg:       #363a41;
+    --cs-logo-mark:     #25b9d7;
+}
+
+[data-cs-theme="simple"][data-bs-theme="dark"] {
+    --cs-bg:            #1b1f22;
+    --cs-bg-card:       #262b2f;
+    --cs-bg-card-hover: #2c3236;
+    --cs-text:          #e3e8ea;
+    --cs-text-muted:    #9fb0b6;
+    --cs-border:        #353b40;
+    --cs-shadow:        none;
+    --cs-accent-2:      #5fd0e6;
+    --cs-accent-2-on:   #0b2a31;
+    --cs-accent-text:   #5fd0e6;
+    --cs-success:       #7cc98d;
+    --cs-danger:        #f19a9a;
+    --cs-map-empty:     #353b40;
+    --cs-logo-bg:       #25b9d7;
+    --cs-logo-mark:     #1b1f22;
+}
+
+[data-cs-theme="simple"] #cs-app {
+    font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+
+/* En-tête en bandeau, comme la barre de titre des pages du back-office */
+[data-cs-theme="simple"] .cs-header { background: var(--cs-bg-card); }
+[data-cs-theme="simple"] .cs-header h1 { font-weight: 600; letter-spacing: 0; }
+[data-cs-theme="simple"] .cs-header-mode { border-radius: 4px; }
+
+/* Panneaux : angles de 4 px, ombre légère en clair, bordure en sombre, aucun mouvement au survol */
+[data-cs-theme="simple"] .cs-section,
+[data-cs-theme="simple"] .cs-kpi-card,
+[data-cs-theme="simple"] .cs-customer-stat,
+[data-cs-theme="simple"] .cs-goal-card { border-radius: 4px; }
+[data-cs-theme="simple"][data-bs-theme="light"] .cs-section,
+[data-cs-theme="simple"][data-bs-theme="light"] .cs-kpi-card { border-color: transparent; box-shadow: var(--cs-shadow); }
+[data-cs-theme="simple"] .cs-kpi-row.cs-section { background: transparent; border: 0; box-shadow: none; padding: 0; }
+[data-cs-theme="simple"] .cs-kpi-card:hover { transform: none; }
+[data-cs-theme="simple"] .cs-kpi-icon { border-radius: 4px; }
+
+/* Titre de panneau séparé du contenu par un filet, comme les panel-heading du back-office */
+[data-cs-theme="simple"] .cs-section-header {
+    font-weight: 600;
+    letter-spacing: .03em;
+    margin: -16px -16px 14px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--cs-border);
+}
+[data-cs-theme="simple"] .cs-kpi-value { font-weight: 600; }
+
+[data-cs-theme="simple"] .btn,
+[data-cs-theme="simple"] .form-control,
+[data-cs-theme="simple"] .form-select,
+[data-cs-theme="simple"] .dropdown-menu,
+[data-cs-theme="simple"] .modal-content,
+[data-cs-theme="simple"] .cs-btn-accent { border-radius: 4px; }

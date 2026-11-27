@@ -197,6 +197,7 @@ class AdminCoolStatsController extends ModuleAdminController
         $map = array(
             'cozy'      => 'logo-cozy-light-64.png',
             'aurora'    => 'logo-aurora-64.png',
+            'simple'    => 'logo-default-64.png',
             'editorial' => 'logo-editorial-light-64.png',
             'brutalist' => 'logo-brutalist-light-64.png',
             'terminal'  => 'logo-terminal-light-64.png',
@@ -661,7 +662,7 @@ class AdminCoolStatsController extends ModuleAdminController
             die();
         }
         $theme = (string) Tools::getValue('theme');
-        $allowed = array('cozy', 'aurora', 'editorial', 'brutalist', 'terminal');
+        $allowed = array('cozy', 'aurora', 'simple', 'editorial', 'brutalist', 'terminal');
         if (!in_array($theme, $allowed, true)) {
             echo json_encode(array('ok' => false, 'error' => 'Thème inconnu'));
             die();

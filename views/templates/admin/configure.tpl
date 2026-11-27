@@ -336,6 +336,12 @@
 .cs-mockup-default .cs-mock-kpi-2 { background: #10b981; opacity: .25; }
 .cs-mockup-default .cs-mock-kpi-3 { background: #0EA5E9; opacity: .25; }
 
+/* Thème: Simple (back-office PrestaShop) */
+.cs-mockup-simple { background: #eff1f2; color: #25b9d7; }
+.cs-mockup-simple .cs-mock-kpi { background: #ffffff; opacity: 1; border-radius: 2px; box-shadow: 0 0 2px rgba(0,0,0,.15); }
+.cs-mockup-simple .cs-mock-logo { background: #363a41; }
+.cs-mockup-simple .cs-mock-title { background: #363a41; }
+
 /* Thème: Cozy (papier pêche + coral) */
 .cs-mockup-cozy { background: #fbf4ec; color: #d96a5a; }
 .cs-mockup-cozy .cs-mock-kpi { box-shadow: 0 2px 4px rgba(74,57,40,.06); }
@@ -887,6 +893,7 @@
                     {assign var=vt value=$cs_config.COOLSTATS_VISUAL_THEME|default:'default'}
                     {foreach from=[
                         ['id'=>'aurora',   'name'=>'Aurora glass',  'desc'=>'Sobre + glass cards, le défaut moderne'],
+                        ['id'=>'simple',   'name'=>'Simple',        'desc'=>'Propre et efficace, comme le back-office'],
                         ['id'=>'cozy',     'name'=>'Cozy',          'desc'=>'Clair, chaleureux, friendly SaaS'],
                         ['id'=>'editorial','name'=>'Editorial',     'desc'=>'Sérif, mode rapport trimestriel'],
                         ['id'=>'brutalist','name'=>'Neo-brutalist', 'desc'=>'Blocs, ombres dures, fun'],

@@ -64,7 +64,7 @@ class CoolStats extends Module
         // Branding
         Configuration::updateValue('COOLSTATS_BRAND_NAME', 'CoolStats');
         Configuration::updateValue('COOLSTATS_LOGO', '');
-        Configuration::updateValue('COOLSTATS_VISUAL_THEME', 'aurora');            // aurora (default) | cozy | editorial | brutalist | terminal
+        Configuration::updateValue('COOLSTATS_VISUAL_THEME', 'aurora');            // aurora (default) | simple | cozy | editorial | brutalist | terminal
         Configuration::updateValue('COOLSTATS_LOCALE', 'fr');
 
         // ZM40 Common — interrupteur réseau (check MAJ + feed modules), activé par défaut.
@@ -472,7 +472,7 @@ class CoolStats extends Module
             $brand = trim((string) Tools::getValue('COOLSTATS_BRAND_NAME'));
             Configuration::updateValue('COOLSTATS_BRAND_NAME', $brand !== '' ? $brand : 'CoolStats');
             $visualTheme = (string) Tools::getValue('COOLSTATS_VISUAL_THEME');
-            if (!in_array($visualTheme, array('cozy', 'aurora', 'editorial', 'brutalist', 'terminal'), true)) {
+            if (!in_array($visualTheme, array('cozy', 'aurora', 'simple', 'editorial', 'brutalist', 'terminal'), true)) {
                 $visualTheme = 'aurora';
             }
             Configuration::updateValue('COOLSTATS_VISUAL_THEME', $visualTheme);

@@ -12,9 +12,9 @@
 
 ![CoolStats — dashboard Aurora](https://zm40.com/assets/img/coolstats/dashboard-aurora.webp)
 
-## 5 thèmes prêts à l'emploi · clair & sombre
+## 6 thèmes prêts à l'emploi · clair & sombre
 
-CoolStats embarque cinq thèmes complets, basculables depuis le dashboard. Chacun couvre l'intégralité de l'interface (KPI, cartes, tableaux, graphiques) — pas un simple swap de couleurs.
+CoolStats embarque six thèmes complets, basculables depuis le dashboard. Chacun couvre l'intégralité de l'interface (KPI, cartes, tableaux, graphiques) — pas un simple swap de couleurs.
 
 | Aurora | Cozy | Editorial |
 |:--:|:--:|:--:|
@@ -45,7 +45,7 @@ Quelques exemples des sections drag & drop (toutes optionnelles, réorganisables
 - **Sections drag & drop** : KPI, objectifs, top produits & catégories, carte Europe, graphiques, marges, retours, relation client… réorganisables.
 - **Recherche produit** (nom / réf / EAN) qui filtre l'ensemble du dashboard.
 - **Connecteurs** : Google Analytics 4, Matomo, + tracking natif PrestaShop.
-- **Thèmes** (Aurora, Cozy, Editorial, Brutalist, Terminal) + mode clair/sombre, changeables depuis le dashboard.
+- **Thèmes** (Aurora, Simple, Cozy, Editorial, Brutalist, Terminal) + mode clair/sombre, changeables depuis le dashboard.
 - **Vente directe & marketplaces** réunies dans une seule vue.
 - **Chiffre d'affaires en HT ou TTC** : un réglage bascule tout le dashboard entre les montants HT et TTC enregistrés par PrestaShop (sans recalcul de TVA), par boutique en multi-shop. Les marges restent calculées en HT.
 - **Relation client** : KPI de la période — Commandes, Demandes SAV (service client natif PrestaShop, avec part des commandes) et Rétractations (si le module Rétractations est installé) — + courbe d'évolution des demandes SAV sur le même modèle que la courbe des commandes.

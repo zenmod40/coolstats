@@ -24,6 +24,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Ajouté
 
+- **Thème Simple, clair et sombre.** Propre et efficace, dans l'esprit du back-office PrestaShop : panneaux blancs, angles de 4 px, cyan PrestaShop et police du système, sans effet ni police à charger. Il se choisit dans l'onglet Apparence ou depuis le dashboard.
 - **Pied de la page de configuration de nouveau affiché**, avec le badge de la charte cybersécurité responsable (TouchWeb). L'image est livrée avec le module : aucun appel externe.
 
 ## [1.1.0] — 2026-10-11
