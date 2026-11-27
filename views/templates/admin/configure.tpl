@@ -1196,6 +1196,7 @@
     {* ── ZM40 Common : notice MAJ + autres modules + footer d'attribution ── *}
     {* === ZM40 : bloc « libre & open source » + autres modules (discret, en bas) === *}
     {include file="module:coolstats/views/templates/admin/_partials/zm40_panel.tpl"}
+    {include file="module:coolstats/views/templates/admin/_partials/zm40_footer.tpl"}
 </div>
 
 <script>

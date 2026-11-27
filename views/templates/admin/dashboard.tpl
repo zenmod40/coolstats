@@ -5,16 +5,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{$cs_brand_name} Dashboard</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    {if $cs_visual_theme == 'cozy'}<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">{/if}
-    {if $cs_visual_theme == 'aurora'}<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">{/if}
-    {if $cs_visual_theme == 'editorial'}<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">{/if}
-    {if $cs_visual_theme == 'brutalist'}<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">{/if}
-    {if $cs_visual_theme == 'terminal'}<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">{/if}
+    {* Bibliothèques et polices livrées avec le module : aucun appel à un CDN ni à Google Fonts. *}
+    <link href="{$cs_module_path}views/lib/bootstrap/bootstrap.min.css?v={$cs_asset_ver|escape:'url'}" rel="stylesheet">
+    <link href="{$cs_module_path}views/lib/bootstrap-icons/bootstrap-icons.min.css?v={$cs_asset_ver|escape:'url'}" rel="stylesheet">
+    <link href="{$cs_module_path}views/lib/fonts/fonts-base.css?v={$cs_asset_ver|escape:'url'}" rel="stylesheet">
+    <link href="{$cs_module_path}views/lib/fonts/fonts-{$cs_visual_theme|escape:'url'}.css?v={$cs_asset_ver|escape:'url'}" rel="stylesheet">
     <link rel="stylesheet" href="{$cs_module_path}views/css/coolstats.css?v={$cs_asset_ver|escape:'url'}">
     <link rel="stylesheet" href="{$cs_module_path}views/css/themes/_shared.css?v={$cs_asset_ver|escape:'url'}">
     <link rel="stylesheet" href="{$cs_module_path}views/css/themes/{$cs_visual_theme}.css?v={$cs_asset_ver|escape:'url'}">
@@ -347,9 +342,9 @@
 </div>
 
 {if isset($cs_lite_display) && $cs_lite_display}
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+<script src="{$cs_module_path}views/lib/bootstrap/bootstrap.bundle.min.js?v={$cs_asset_ver|escape:'url'}"></script>
+<script src="{$cs_module_path}views/lib/chartjs/chart.umd.min.js?v={$cs_asset_ver|escape:'url'}"></script>
+<script src="{$cs_module_path}views/lib/sortablejs/Sortable.min.js?v={$cs_asset_ver|escape:'url'}"></script>
 {/if}
 <script src="{$cs_module_path}views/js/coolstats.js?v={$cs_asset_ver|escape:'url'}"></script>
 {if isset($cs_lite_display) && $cs_lite_display}

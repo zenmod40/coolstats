@@ -57,19 +57,19 @@
                     <th style="width:120px">{l s='Créé le' mod='coolstats'}</th>
                     <th class="text-end" style="width:70px">{l s='Articles' mod='coolstats'}</th>
                     <th class="text-end" style="width:90px">{l s='Valeur HT' mod='coolstats'}</th>
-                    <th style="width:30px"></th>
+                    <th style="width:60px"></th>
                 </tr>
             </thead>
             <tbody>
                 {foreach from=$section_data.top_abandoned item=t name=ab}
-                <tr>
+                <tr data-cs-cart-row="{$t.id_cart}">
                     <td class="cs-abandoned-term-rank">{$smarty.foreach.ab.iteration}</td>
                     <td class="cs-abandoned-term-customer{if $t.customer == '—'} cs-abandoned-term-empty-cell{/if}">{$t.customer|escape:'html':'UTF-8'}</td>
                     <td class="cs-abandoned-term-email{if !$t.email} cs-abandoned-term-empty-cell{/if}">{if $t.email}{$t.email|escape:'html':'UTF-8'}{else}—{/if}</td>
                     <td class="cs-abandoned-term-date">{$t.date_add}</td>
                     <td class="text-end cs-abandoned-term-qty">{$t.qty}</td>
                     <td class="text-end cs-abandoned-term-val">{$t.value_ht|number_format:0:',':' '}&euro;</td>
-                    <td class="cs-abandoned-term-action">{if $t.bo_link}<a href="{$t.bo_link}" target="_blank" title="{l s='Voir le panier' mod='coolstats'}">✉</a>{else}✉{/if}</td>
+                    <td class="cs-abandoned-term-action">{if $t.bo_link}<a href="{$t.bo_link}" target="_blank" title="{l s='Voir le panier' mod='coolstats'}">✉</a>{else}✉{/if}<button type="button" class="cs-abandoned-term-delete" data-cs-delete-cart="{$t.id_cart}" data-cs-cart-customer="{$t.customer|escape:'html':'UTF-8'}" data-cs-cart-value="{$t.value_ht|number_format:0:',':' '}" title="{l s='Supprimer ce panier abandonné' mod='coolstats'}"><i class="bi bi-trash"></i></button></td>
                 </tr>
                 {/foreach}
             </tbody>

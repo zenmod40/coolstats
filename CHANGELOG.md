@@ -8,8 +8,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 ### Sécurité
 
 - **Exports CSV protégés contre l'injection de formules.** Un nom de produit, une référence ou un EAN qui commence par `=`, `+`, `-` ou `@` pouvait être exécuté comme une formule à l'ouverture du fichier dans Excel. Ces valeurs sont maintenant précédées d'une apostrophe, dans l'export du top produits comme dans l'export de chaque tableau. Les nombres, négatifs compris, restent des nombres.
+- **Plus aucun appel externe depuis le dashboard.** Bootstrap, les icônes, Chart.js, SortableJS et les polices des thèmes sont livrés avec le module, au lieu d'être chargés depuis jsdelivr et Google Fonts. Le dashboard fonctionne sans ces services, et l'adresse IP de l'utilisateur ne leur est plus transmise.
 
 ### Corrigé
+
+- **Suppression d'un panier abandonné dans le thème Terminal.** La corbeille manquait sur les lignes du top des paniers à relancer.
 
 - **Suppression complète d'un panier abandonné.** Le panier est supprimé par PrestaShop lui-même : ses règles panier et ses personnalisations, fichiers compris, partent avec lui au lieu de rester orphelines en base.
 - **Préférences de sections conservées.** En quittant le mode personnalisation juste après avoir coché ou décoché une section, la page attend la fin de l'enregistrement avant de se recharger. Sur un serveur lent, le choix pouvait être perdu.
@@ -21,7 +24,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Ajouté
 
-- **Badge de la charte cybersécurité responsable** (TouchWeb) en pied de la page de configuration. L'image est livrée avec le module : aucun appel externe.
+- **Pied de la page de configuration de nouveau affiché**, avec le badge de la charte cybersécurité responsable (TouchWeb). L'image est livrée avec le module : aucun appel externe.
 
 ## [1.1.0] — 2026-10-11
 
