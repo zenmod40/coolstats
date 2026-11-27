@@ -488,6 +488,28 @@ class CoolStatsHelpers
     }
 
     /**
+     * Date AAAA-MM-JJ qui existe dans le calendrier (2026-02-30 refusée).
+     */
+    public static function isCalendarDate($d)
+    {
+        return is_string($d) && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $d, $m) && checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
+    }
+
+    /**
+     * Cellule CSV sans risque d'injection de formule : un texte qui commence par
+     * = + - @ tabulation ou retour chariot est préfixé d'une apostrophe. Les
+     * nombres (y compris négatifs, virgule décimale) restent intacts.
+     */
+    public static function csvSafe($v)
+    {
+        $v = (string) $v;
+        if ($v === '' || strpos("=+-@\t\r", $v[0]) === false || is_numeric(str_replace(',', '.', $v))) {
+            return $v;
+        }
+        return "'" . $v;
+    }
+
+    /**
      * Lit la fenêtre de dates depuis l'URL ou applique la période par défaut configurée.
      *
      * @return array{from:string,to:string}
@@ -497,8 +519,8 @@ class CoolStatsHelpers
         $from = Tools::getValue('date_from');
         $to   = Tools::getValue('date_to');
 
-        if ($from && $to && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $from) && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $to)) {
-            return array('from' => $from, 'to' => $to);
+        if (self::isCalendarDate($from) && self::isCalendarDate($to)) {
+            return strcmp($from, $to) <= 0 ? array('from' => $from, 'to' => $to) : array('from' => $to, 'to' => $from);
         }
 
         // Pas de dates en URL : applique la période par défaut configurée.

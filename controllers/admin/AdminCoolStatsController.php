@@ -1016,6 +1016,9 @@ class AdminCoolStatsController extends ModuleAdminController
         }
 
         $writeRow = function ($row) use ($out, $sep, $encoding) {
+            // Un nom, une référence ou un EAN qui commence par = + - @ serait exécuté
+            // comme une formule par Excel : apostrophe devant (les nombres sont épargnés).
+            $row = array_map(array('CoolStatsHelpers', 'csvSafe'), $row);
             if ($encoding === 'latin1') {
                 $row = array_map(function ($v) { return @iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string) $v); }, $row);
             }
@@ -1096,13 +1099,13 @@ class AdminCoolStatsController extends ModuleAdminController
             return;
         }
 
-        // Suppression atomique cart_product puis cart.
-        try {
-            $db->execute("DELETE FROM {$p}cart_product WHERE id_cart = " . $idCart);
-            $db->execute("DELETE FROM {$p}cart WHERE id_cart = " . $idCart);
-        } catch (Exception $e) {
+        // Suppression par le cœur : Cart::delete() retire aussi les règles panier,
+        // les personnalisations (et leurs fichiers) et déclenche les hooks, là où
+        // deux DELETE à la main laissaient des lignes orphelines.
+        $cart = new Cart($idCart);
+        if (!Validate::isLoadedObject($cart) || !$cart->delete()) {
             http_response_code(500);
-            echo json_encode(array('success' => false, 'message' => 'Erreur SQL : ' . $e->getMessage()));
+            echo json_encode(array('success' => false, 'message' => 'La suppression du panier a échoué.'));
             return;
         }
 

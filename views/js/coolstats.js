@@ -345,10 +345,13 @@
         el.classList.remove('d-none');
     }
 
+    var csSectionSeq = {};
     function refreshSection(id) {
         var wrapper = document.querySelector('[data-cs-section="' + id + '"]');
         if (!wrapper) return;
         wrapper.style.opacity = '0.5';
+        // Filtres changés vite : plusieurs requêtes partent, seule la dernière s'affiche.
+        var seq = csSectionSeq[id] = (csSectionSeq[id] || 0) + 1;
 
         // Sauvegarde du focus + position curseur de l'input actif (s'il est dans cette section).
         var focusInfo = captureFocusedFilter(wrapper);
@@ -365,6 +368,7 @@
                 return r.text();
             })
             .then(function (html) {
+                if (seq !== csSectionSeq[id]) return;
                 // Le serveur renvoie le bloc complet incluant `<div data-cs-section="...">`.
                 // On remplace le wrapper actuel par le nouveau HTML.
                 var tmp = document.createElement('div');
@@ -1265,6 +1269,8 @@
     // ── Mode personnalisation des sections ──
     var csEditDirty = false;
     var csEditSaveTimer = null;
+    var csEditSaveRun = null;   // enregistrement différé en attente (fonction)
+    var csEditSaving = null;    // enregistrement en cours (promesse)
 
     function initCustomize() {
         var btn = document.getElementById('cs-customize-btn');
@@ -1321,7 +1327,10 @@
         document.body.classList.remove('cs-edit-mode');
         document.removeEventListener('keydown', editKeyHandler);
         if (csEditDirty) {
-            window.location.reload();
+            // Un enregistrement encore différé part tout de suite, et on recharge
+            // seulement une fois la réponse reçue : sinon la préférence est perdue.
+            if (csEditSaveTimer) { clearTimeout(csEditSaveTimer); csEditSaveTimer = null; csEditSaveRun(); }
+            Promise.resolve(csEditSaving).then(function () { window.location.reload(); });
             return;
         }
         document.querySelectorAll('.cs-section-placeholder').forEach(function (el) { el.remove(); });
@@ -1492,11 +1501,12 @@
         if (status) { status.textContent = 'Enregistrement…'; status.classList.remove('cs-saved'); }
 
         if (csEditSaveTimer) clearTimeout(csEditSaveTimer);
-        csEditSaveTimer = setTimeout(function () {
+        csEditSaveRun = function () {
+            csEditSaveTimer = null;
             var url = new URL(window.location.href);
             url.searchParams.set('ajax', '1');
             url.searchParams.set('action', 'saveSections');
-            fetch(url.toString(), {
+            csEditSaving = fetch(url.toString(), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ sections: [{ id: sectionId, enabled: enabled ? 1 : 0, display_order: 100 }] })
@@ -1515,7 +1525,8 @@
                 .catch(function () {
                     if (status) status.textContent = '⚠ Erreur réseau';
                 });
-        }, 200);
+        };
+        csEditSaveTimer = setTimeout(csEditSaveRun, 200);
     }
 
 
@@ -2060,6 +2071,8 @@
         var csv = rows.map(function (r) {
             return r.map(function (v) {
                 v = (v == null) ? '' : String(v);
+                // Formule Excel (= + - @ en tête) neutralisée ; les nombres restent des nombres.
+                if (/^[=+\-@\t\r]/.test(v) && isNaN(Number(v.replace(/\s/g, '').replace(',', '.')))) { v = "'" + v; }
                 if (/[";\n]/.test(v)) { v = '"' + v.replace(/"/g, '""') + '"'; }
                 return v;
             }).join(';');
@@ -2240,9 +2253,11 @@
         });
     }
 
+    var csSuggestSeq = 0;
     function csFetchProductSuggest(q) {
         var box = document.getElementById('cs-product-suggest');
         if (!box) return;
+        var seq = ++csSuggestSeq;
         box.style.display = 'block';
         box.innerHTML = '<div class="cs-suggest-msg"><span class="spinner-border spinner-border-sm me-2"></span>Recherche…</div>';
         var url = new URL(window.location.href);
@@ -2251,7 +2266,7 @@
         url.searchParams.set('q', q);
         fetch(url.toString())
             .then(csParseJson)
-            .then(function (data) { csRenderProductSuggest((data && data.products) || []); })
+            .then(function (data) { if (seq === csSuggestSeq) csRenderProductSuggest((data && data.products) || []); })
             .catch(function () {
                 box.innerHTML = '<div class="cs-suggest-msg text-danger"><i class="bi bi-exclamation-triangle me-1"></i>Erreur de recherche</div>';
             });
