@@ -3,6 +3,26 @@
 Toutes les évolutions notables du module sont listées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [1.1.1] — 2026-11-27
+
+### Sécurité
+
+- **Exports CSV protégés contre l'injection de formules.** Un nom de produit, une référence ou un EAN qui commence par `=`, `+`, `-` ou `@` pouvait être exécuté comme une formule à l'ouverture du fichier dans Excel. Ces valeurs sont maintenant précédées d'une apostrophe, dans l'export du top produits comme dans l'export de chaque tableau. Les nombres, négatifs compris, restent des nombres.
+
+### Corrigé
+
+- **Suppression complète d'un panier abandonné.** Le panier est supprimé par PrestaShop lui-même : ses règles panier et ses personnalisations, fichiers compris, partent avec lui au lieu de rester orphelines en base.
+- **Préférences de sections conservées.** En quittant le mode personnalisation juste après avoir coché ou décoché une section, la page attend la fin de l'enregistrement avant de se recharger. Sur un serveur lent, le choix pouvait être perdu.
+- **Filtres changés rapidement.** Seule la réponse à la dernière demande s'affiche, dans les sections comme dans la recherche de produit : une réponse plus ancienne ne remplace plus la plus récente.
+- **Dates de l'adresse validées.** Une date qui n'existe pas (2026-02-30) est ignorée au profit de la période par défaut, et une période inversée est remise dans l'ordre.
+- **Droits sous thirty bees et PrestaShop 1.6.** Les actions du dashboard suivent les droits du profil sur l'onglet, comme le reste du back-office.
+- **Erreur du serveur signalée comme telle.** Une erreur 500 affiche « Erreur du serveur » au lieu de passer pour une session expirée et de recharger la page.
+- **Index des connexions.** L'index que PrestaShop ou thirty bees crée déjà sur la date des connexions est reconnu, et le doublon créé par CoolStats est supprimé. Le bouton « Créer/vérifier l'index » n'enregistre plus la configuration en même temps, et la page rouvre l'onglet d'où il a été cliqué.
+
+### Ajouté
+
+- **Badge de la charte cybersécurité responsable** (TouchWeb) en pied de la page de configuration. L'image est livrée avec le module : aucun appel externe.
+
 ## [1.1.0] — 2026-10-11
 
 ### Ajouté

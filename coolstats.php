@@ -37,7 +37,7 @@ class CoolStats extends Module
     {
         $this->name = 'coolstats';
         $this->tab = 'administration';
-        $this->version = '1.1.0';
+        $this->version = '1.1.1';
         $this->author = 'ZM40';
         $this->need_instance = 0;
         $this->bootstrap = true;
