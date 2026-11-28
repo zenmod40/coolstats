@@ -120,6 +120,7 @@ class CoolStatsMatomoTrafficProvider implements CoolStatsTrafficProvider
                 'header'        => "Content-Type: application/x-www-form-urlencoded\r\n",
                 'content'       => http_build_query($payload),
                 'timeout'       => 6,
+                'follow_location' => 0, // comme le test de connexion : pas de rebond vers un autre hôte avec le jeton
                 'ignore_errors' => true,
                 'user_agent'    => 'CoolStats/1.0 PrestaShop module',
             ),

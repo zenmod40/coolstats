@@ -33,6 +33,7 @@
 
     {if $section_data.orders|@count}
     <div class="cs-orders-term-tablewrap">
+        <div class="table-responsive">{* le tableau défile dans sa zone sur petit écran *}
         <table class="cs-orders-term-table">
             <thead>
                 <tr>
@@ -61,6 +62,7 @@
                 {/foreach}
             </tbody>
         </table>
+        </div>
     </div>
 
     {if $section_data.pagination.total_pages > 1}

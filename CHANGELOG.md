@@ -9,11 +9,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 - **Exports CSV protégés contre l'injection de formules.** Un nom de produit, une référence ou un EAN qui commence par `=`, `+`, `-` ou `@` pouvait être exécuté comme une formule à l'ouverture du fichier dans Excel. Ces valeurs sont maintenant précédées d'une apostrophe, dans l'export du top produits comme dans l'export de chaque tableau. Les nombres, négatifs compris, restent des nombres.
 - **Plus aucun appel externe depuis le dashboard.** Bootstrap, les icônes, Chart.js, SortableJS et les polices des thèmes sont livrés avec le module, au lieu d'être chargés depuis jsdelivr et Google Fonts. Le dashboard fonctionne sans ces services, et l'adresse IP de l'utilisateur ne leur est plus transmise.
+- **Matomo : le jeton ne suit plus les redirections.** Les appels du dashboard à Matomo refusent désormais une redirection, comme le faisait déjà le test de connexion : le jeton d'accès ne peut pas être renvoyé vers un autre serveur.
 
 ### Corrigé
 
-- **Suppression d'un panier abandonné dans le thème Terminal.** La corbeille manquait sur les lignes du top des paniers à relancer.
-
+- **Suppression d'un panier abandonné dans les thèmes Terminal et Neo-brutalist.** La corbeille manquait sur les lignes du top des paniers à relancer.
+- **Erreurs du serveur affichées partout.** Une zone qui ne s'actualise pas le dit et propose « Réessayer » au lieu de garder les anciens chiffres sans prévenir. Changer de thème, enregistrer ses sections ou supprimer un panier ne reste plus bloqué sur un indicateur de chargement en cas d'erreur, et le message reçu du serveur (droits insuffisants par exemple) est affiché.
+- **Navigation au clavier.** Les cartes et lignes cliquables (indicateurs, transporteurs, pays, titres repliables) s'atteignent avec Tab et s'activent avec Entrée ou Espace, le focus est toujours visible, et les boutons à icône seule ont un nom lu par les lecteurs d'écran.
+- **Header compact sur mobile.** Sur petit écran, le header n'est plus collant, ses marges sont réduites et la date est masquée : il laisse la place aux chiffres.
 - **Suppression complète d'un panier abandonné.** Le panier est supprimé par PrestaShop lui-même : ses règles panier et ses personnalisations, fichiers compris, partent avec lui au lieu de rester orphelines en base.
 - **Préférences de sections conservées.** En quittant le mode personnalisation juste après avoir coché ou décoché une section, la page attend la fin de l'enregistrement avant de se recharger. Sur un serveur lent, le choix pouvait être perdu.
 - **Filtres changés rapidement.** Seule la réponse à la dernière demande s'affiche, dans les sections comme dans la recherche de produit : une réponse plus ancienne ne remplace plus la plus récente.

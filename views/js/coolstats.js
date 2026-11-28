@@ -101,7 +101,7 @@
             url.searchParams.set('id_cart', idCart);
 
             fetch(url.toString(), { method: 'POST' })
-                .then(function (r) { return r.json().then(function (data) { return { ok: r.ok, data: data }; }); })
+                .then(function (r) { return csParseJson(r).then(function (data) { return { ok: r.ok, data: data }; }); })
                 .then(function (res) {
                     btn.disabled = false;
                     btn.innerHTML = originalHtml;
@@ -112,12 +112,7 @@
                     if (modalInstance) modalInstance.hide();
 
                     if (!res.ok || !res.data || !res.data.success) {
-                        var msg = res.data && res.data.message ? res.data.message : 'Erreur lors de la suppression';
-                        if (typeof showToast === 'function') {
-                            showToast(msg, 'error');
-                        } else {
-                            alert('⚠ ' + msg);
-                        }
+                        csToast(res.data && res.data.message ? res.data.message : 'Le panier n\'a pas été supprimé.', 'error');
                         return;
                     }
 
@@ -132,18 +127,12 @@
                     if (typeof refreshSection === 'function') {
                         setTimeout(function () { refreshSection('abandoned_carts'); }, 350);
                     }
-                    if (typeof showToast === 'function') {
-                        showToast('Panier #' + idCart + ' supprimé', 'success');
-                    }
+                    csToast('Panier #' + idCart + ' supprimé', 'success');
                 })
-                .catch(function () {
+                .catch(function (err) {
                     btn.disabled = false;
                     btn.innerHTML = originalHtml;
-                    if (typeof showToast === 'function') {
-                        showToast('Erreur réseau lors de la suppression', 'error');
-                    } else {
-                        alert('⚠ Erreur réseau');
-                    }
+                    if (!(err && err.csShown)) csToast('Le serveur ne répond pas : le panier n\'a pas été supprimé.', 'error');
                 });
         });
     }
@@ -296,13 +285,36 @@
         refreshAllSections();
     });
 
-    // Support clavier (Enter / Espace) pour l'accessibilité des cards
+    // ── Clavier : les éléments cliquables qui ne sont pas des boutons natifs
+    //    (cartes KPI, lignes pays, titres repliables…) reçoivent le focus avec Tab
+    //    et s'activent avec Entrée ou Espace, comme un bouton. ──
+    var CS_CLICKABLE = '.cs-kpi-clickable, .cs-kpi-card[data-stat="returns"], .cs-perf-section, .cs-collapse-toggle,'
+        + ' .cs-country-rank-item[data-iso], [data-toggle-target], .cs-returns-mode-label, #cs-country-filter-badge,'
+        + ' .cs-filter[data-toggle-mode="multi"], [role="button"]';
+    function csIsNativeControl(el) {
+        return /^(BUTTON|A|INPUT|SELECT|TEXTAREA|SUMMARY|LABEL)$/.test(el.tagName);
+    }
+    function initA11y() {
+        document.querySelectorAll(CS_CLICKABLE).forEach(function (el) {
+            if (csIsNativeControl(el)) return;
+            if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+            if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+            var fold = el.classList.contains('cs-collapse-toggle') && el.closest('.cs-collapsible');
+            if (fold) el.setAttribute('aria-expanded', fold.classList.contains('cs-collapsed') ? 'false' : 'true');
+        });
+        // Boutons à icône seule : leur infobulle devient leur nom pour les lecteurs d'écran.
+        document.querySelectorAll('#cs-app button[title]:not([aria-label])').forEach(function (b) {
+            if (!b.textContent.trim()) b.setAttribute('aria-label', b.getAttribute('title'));
+        });
+    }
+    document.addEventListener('DOMContentLoaded', initA11y);
+    document.addEventListener('cs:section-refreshed', initA11y);
     document.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter' && e.key !== ' ') return;
-        var card = e.target.closest('.cs-filter[data-toggle-mode="multi"]');
-        if (!card) return;
+        var el = e.target;
+        if (!el || !el.matches || csIsNativeControl(el) || !el.matches('[role="button"]')) return;
         e.preventDefault();
-        card.click();
+        el.click();
     });
 
     function applyFilter(name, value) {
@@ -384,8 +396,24 @@
                 }
                 document.dispatchEvent(new CustomEvent('cs:section-refreshed', { detail: { id: id } }));
             })
-            .catch(function () {
+            .catch(function (err) {
                 wrapper.style.opacity = '';
+                if (seq !== csSectionSeq[id] || (err && err.message === 'auth')) return;
+                // Les chiffres affichés sont ceux d'avant : le dire, et proposer de réessayer.
+                var previous = wrapper.querySelector('.cs-section-error');
+                if (previous) previous.remove();
+                var box = document.createElement('div');
+                box.className = 'cs-section-error';
+                box.setAttribute('role', 'alert');
+                box.textContent = (err && /^HTTP 5/.test(err.message) ? 'Erreur du serveur' : 'Le serveur ne répond pas')
+                    + ' : cette zone n\'a pas été actualisée. ';
+                var retry = document.createElement('button');
+                retry.type = 'button';
+                retry.className = 'cs-section-retry';
+                retry.textContent = 'Réessayer';
+                retry.addEventListener('click', function () { refreshSection(id); });
+                box.appendChild(retry);
+                wrapper.insertBefore(box, wrapper.firstChild);
             });
     }
 
@@ -1292,14 +1320,14 @@
         url.searchParams.set('ajax', '1');
         url.searchParams.set('action', 'resetSections');
         fetch(url.toString(), { method: 'POST' })
-            .then(function (r) { return r.json(); })
+            .then(csParseJson)
             .then(function (data) {
-                if (!data || !data.ok) throw new Error();
+                if (!data || !data.ok) throw new Error((data && (data.error || data.message)) || 'Réinitialisation refusée');
                 window.location.reload();
             })
-            .catch(function () {
+            .catch(function (err) {
                 if (btnReset) btnReset.disabled = false;
-                if (status) status.textContent = '⚠ Erreur';
+                if (status) status.textContent = '⚠ ' + (err && err.message && !/^HTTP /.test(err.message) ? err.message : 'Erreur');
             });
     }
 
@@ -1393,19 +1421,19 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ sections: sections })
         })
-            .then(function (r) { return r.json(); })
+            .then(csParseJson)
             .then(function (data) {
                 if (status) {
                     if (data && data.ok) {
                         status.textContent = '✓ Ordre enregistré';
                         status.classList.add('cs-saved');
                     } else {
-                        status.textContent = '⚠ Erreur';
+                        status.textContent = '⚠ ' + ((data && (data.error || data.message)) || 'Erreur');
                     }
                 }
             })
-            .catch(function () {
-                if (status) status.textContent = '⚠ Erreur réseau';
+            .catch(function (err) {
+                if (status) status.textContent = err && err.csShown ? '⚠ Erreur du serveur' : '⚠ Erreur réseau';
             });
     }
 
@@ -1511,19 +1539,19 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ sections: [{ id: sectionId, enabled: enabled ? 1 : 0, display_order: 100 }] })
             })
-                .then(function (r) { return r.json(); })
+                .then(csParseJson)
                 .then(function (data) {
                     if (status) {
                         if (data && data.ok) {
                             status.textContent = '✓ Enregistré';
                             status.classList.add('cs-saved');
                         } else {
-                            status.textContent = '⚠ Erreur';
+                            status.textContent = '⚠ ' + ((data && (data.error || data.message)) || 'Erreur');
                         }
                     }
                 })
-                .catch(function () {
-                    if (status) status.textContent = '⚠ Erreur réseau';
+                .catch(function (err) {
+                    if (status) status.textContent = err && err.csShown ? '⚠ Erreur du serveur' : '⚠ Erreur réseau';
                 });
         };
         csEditSaveTimer = setTimeout(csEditSaveRun, 200);
@@ -1551,6 +1579,7 @@
             var section = toggle.closest('.cs-collapsible');
             if (!section) return;
             section.classList.toggle('cs-collapsed');
+            toggle.setAttribute('aria-expanded', section.classList.contains('cs-collapsed') ? 'false' : 'true');
         });
     }
 
@@ -1763,7 +1792,7 @@
         url.searchParams.set('ajax', '1');
         url.searchParams.set('action', 'getCarriersStats');
         fetch(url.toString())
-            .then(function (r) { return r.json(); })
+            .then(csParseJson)
             .then(function (data) {
                 carriersData = (data && data.carriers) || [];
                 carriersSelected = {};
@@ -2170,9 +2199,13 @@
             return new Promise(function () {}); // stoppe la chaîne
         }
         // Erreur du serveur (500…) : la dire telle quelle, ce n'est pas une session expirée.
+        // L'erreur est rejetée pour que l'appelant remette son interface en état
+        // (bouton, spinner) ; csShown lui évite de répéter le message.
         if (r.status >= 500) {
             csToast('Erreur du serveur (' + r.status + ') : l\'action n\'a pas abouti.', 'error');
-            return new Promise(function () {});
+            var err = new Error('HTTP ' + r.status);
+            err.csShown = true;
+            return Promise.reject(err);
         }
         return r.text().then(function (t) {
             var s = (t || '').replace(/^\s+/, '');
@@ -2189,6 +2222,7 @@
         if (typeof window.showToast === 'function') { window.showToast(msg, type); return; }
         var el = document.createElement('div');
         el.className = 'cs-toast cs-toast-' + (type || 'info');
+        el.setAttribute('role', type === 'error' ? 'alert' : 'status');
         el.textContent = msg;
         document.body.appendChild(el);
         setTimeout(function () { el.classList.add('cs-toast-show'); }, 10);
@@ -2344,6 +2378,7 @@
             if (!opt) return;
             var theme = opt.getAttribute('data-theme');
             if (!theme || opt.classList.contains('active')) return;
+            var label = opt.innerHTML;
             opt.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>' + opt.textContent.trim();
             var url = new URL(window.location.href);
             url.searchParams.set('ajax', '1');
@@ -2352,9 +2387,14 @@
             fetch(url.toString())
                 .then(csParseJson)
                 .then(function (d) {
-                    if (d && d.ok) { window.location.reload(); }
+                    if (d && d.ok) { window.location.reload(); return; }
+                    opt.innerHTML = label;
+                    csToast((d && (d.error || d.message)) || 'Le thème n\'a pas été changé.', 'error');
                 })
-                .catch(function () {});
+                .catch(function (err) {
+                    opt.innerHTML = label;
+                    if (!(err && err.csShown)) csToast('Le serveur ne répond pas : le thème n\'a pas été changé.', 'error');
+                });
         });
     }
 

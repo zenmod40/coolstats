@@ -33,12 +33,16 @@
     <div class="cs-abandoned-brutal-top">
         <div class="cs-abandoned-brutal-top-h">{l s='Top 5 paniers à relancer' mod='coolstats'}</div>
         {foreach from=$section_data.top_abandoned item=t name=ab}
+        {* La ligne reste un lien vers le panier ; la corbeille est à côté, jamais dans le lien. *}
+        <div class="cs-abandoned-brutal-row" data-cs-cart-row="{$t.id_cart|intval}">
         {if $t.bo_link}<a href="{$t.bo_link}" target="_blank" class="cs-abandoned-brutal-cart">
         {else}<div class="cs-abandoned-brutal-cart">{/if}
             <span class="cs-abandoned-brutal-r">{$smarty.foreach.ab.iteration|string_format:'%02d'}</span>
             <span class="cs-abandoned-brutal-n">{$t.customer|escape:'html':'UTF-8'}</span>
             <span class="cs-abandoned-brutal-v">{$t.value_ht|number_format:0:',':' '}&euro;</span>
         {if $t.bo_link}</a>{else}</div>{/if}
+            <button type="button" class="cs-abandoned-brutal-delete" data-cs-delete-cart="{$t.id_cart|intval}" data-cs-cart-customer="{$t.customer|escape:'html':'UTF-8'}" data-cs-cart-value="{$t.value_ht|number_format:0:',':' '}" title="{l s='Supprimer ce panier abandonné' mod='coolstats'}"><i class="bi bi-trash"></i></button>
+        </div>
         {/foreach}
     </div>
     {/if}

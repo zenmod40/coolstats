@@ -1400,6 +1400,33 @@
     color: #0d0d0d;
 }
 [data-cs-theme="brutalist"] .cs-abandoned-brutal-cart:last-child { border-bottom: none; }
+/* Ligne + corbeille : le lien garde toute la largeur, la corbeille est un bouton à part. */
+[data-cs-theme="brutalist"] .cs-abandoned-brutal-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(13,13,13,.15);
+}
+[data-cs-theme="brutalist"] .cs-abandoned-brutal-row:last-child { border-bottom: none; }
+[data-cs-theme="brutalist"] .cs-abandoned-brutal-row .cs-abandoned-brutal-cart { border-bottom: none; }
+[data-cs-theme="brutalist"] .cs-abandoned-brutal-delete {
+    width: 30px;
+    height: 26px;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1;
+    color: #0d0d0d;
+    background: #ffffff;
+    border: 2px solid #0d0d0d;
+    box-shadow: 2px 2px 0 #0d0d0d;
+    cursor: pointer;
+}
+[data-cs-theme="brutalist"] .cs-abandoned-brutal-delete:hover,
+[data-cs-theme="brutalist"] .cs-abandoned-brutal-delete:focus-visible {
+    color: #ffffff;
+    background: #0d0d0d;
+}
 [data-cs-theme="brutalist"] .cs-abandoned-brutal-r {
     font-family: 'Archivo Black', 'Anton', Impact, sans-serif;
     font-size: 12px;
@@ -1897,4 +1924,9 @@
 [data-cs-theme="brutalist"][data-bs-theme="dark"] .cs-header-mode {
     background: var(--cs-brutal-yellow); color: #0d0d0d; border-color: #0d0d0d;
     box-shadow: 3px 3px 0 0 var(--cs-brutal-green);
+}
+
+/* Mobile : les 4 chiffres des paniers abandonnés passent sur 2 colonnes. */
+@media (max-width: 767.98px) {
+    [data-cs-theme="brutalist"] .cs-abandoned-brutal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

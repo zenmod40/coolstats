@@ -1868,3 +1868,9 @@
 [data-cs-theme="terminal"] .cs-ascii-bar { user-select: none; }
 [data-cs-theme="terminal"] .cs-ascii-on  { color: var(--cs-accent); }
 [data-cs-theme="terminal"] .cs-ascii-off { color: var(--cs-border); }
+
+/* Mobile : le fil d'activité passe sur plusieurs lignes, les contrôles des commandes vont à la ligne. */
+@media (max-width: 767.98px) {
+    [data-cs-theme="terminal"] .cs-activity-term-row { grid-template-columns: 14px minmax(0, 1fr) auto; row-gap: 4px; }
+    [data-cs-theme="terminal"] .cs-orders-term-controls { flex-wrap: wrap; }
+}

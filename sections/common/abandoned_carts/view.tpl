@@ -61,6 +61,7 @@
         {if $section_data.top_abandoned|@count}
         <div class="cs-abandon-top mt-3">
             <div class="cs-margin-top-title">Top 5 paniers à relancer (les plus chers)</div>
+            <div class="table-responsive">{* le tableau défile dans sa zone sur petit écran *}
             <table class="table table-sm cs-table mb-0">
                 <thead>
                     <tr>
@@ -100,6 +101,7 @@
                     {/foreach}
                 </tbody>
             </table>
+            </div>
         </div>
         {/if}
     {/if}

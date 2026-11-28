@@ -48,6 +48,7 @@
 
         {if $section_data.top_abandoned|@count}
         <div class="cs-abandoned-term-top-h">{l s='TOP 5 PANIERS À RELANCER' mod='coolstats'} <span class="cs-abandoned-term-top-h-sub">({l s='LES PLUS CHERS' mod='coolstats'})</span></div>
+        <div class="table-responsive">{* le tableau défile dans sa zone sur petit écran *}
         <table class="cs-abandoned-term-table">
             <thead>
                 <tr>
@@ -74,6 +75,7 @@
                 {/foreach}
             </tbody>
         </table>
+        </div>
         {/if}
     </div>
     {/if}
