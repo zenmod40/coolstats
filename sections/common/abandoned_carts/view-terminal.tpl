@@ -70,7 +70,7 @@
                     <td class="cs-abandoned-term-date">{$t.date_add}</td>
                     <td class="text-end cs-abandoned-term-qty">{$t.qty}</td>
                     <td class="text-end cs-abandoned-term-val">{$t.value_ht|number_format:0:',':' '}&euro;</td>
-                    <td class="cs-abandoned-term-action">{if $t.bo_link}<a href="{$t.bo_link}" target="_blank" title="{l s='Voir le panier' mod='coolstats'}">✉</a>{else}✉{/if}<button type="button" class="cs-abandoned-term-delete" data-cs-delete-cart="{$t.id_cart}" data-cs-cart-customer="{$t.customer|escape:'html':'UTF-8'}" data-cs-cart-value="{$t.value_ht|number_format:0:',':' '}" title="{l s='Supprimer ce panier abandonné' mod='coolstats'}"><i class="bi bi-trash"></i></button></td>
+                    <td class="cs-abandoned-term-action">{if $t.bo_link}<a href="{$t.bo_link|escape:'html':'UTF-8'}" target="_blank" rel="noopener" title="{l s='Voir le panier' mod='coolstats'}">✉</a>{else}✉{/if}<button type="button" class="cs-abandoned-term-delete" data-cs-delete-cart="{$t.id_cart}" data-cs-cart-customer="{$t.customer|escape:'html':'UTF-8'}" data-cs-cart-value="{$t.value_ht|number_format:0:',':' '}" title="{l s='Supprimer ce panier abandonné' mod='coolstats'}"><i class="bi bi-trash"></i></button></td>
                 </tr>
                 {/foreach}
             </tbody>

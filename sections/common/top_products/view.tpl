@@ -77,7 +77,7 @@
                         {/if}
                     </td>
                     <td class="text-truncate" style="max-width:240px">
-                        <a href="{$p.bo_link}" target="_blank" class="small text-decoration-none cs-link" title="{$p.name|escape:'html':'UTF-8'}">{$p.name|escape:'html':'UTF-8'}</a>
+                        <a href="{$p.bo_link|escape:'html':'UTF-8'}" target="_blank" rel="noopener" class="small text-decoration-none cs-link" title="{$p.name|escape:'html':'UTF-8'}">{$p.name|escape:'html':'UTF-8'}</a>
                     </td>
                     <td class="small text-muted text-nowrap">{$p.reference|escape:'html':'UTF-8'}</td>
                     <td class="small text-muted text-nowrap">{$p.ean13|escape:'html':'UTF-8'}</td>

@@ -21,8 +21,7 @@ function coolstats_section_sav_chart(CoolStatsContext $ctx, array $params)
     $p  = _DB_PREFIX_;
     $from = $params['date_from'];
     $to   = $params['date_to'];
-    $idShop = (int) Context::getContext()->shop->id;
-    $shopWhere = $idShop ? " AND ct.id_shop = {$idShop}" : '';
+    $shopWhere = CoolStatsHelpers::shopRestriction('ct');
 
     $effectiveTo = min(strtotime($to), strtotime(date('Y-m-d')));
     $days = max(1, ($effectiveTo - strtotime($from)) / 86400 + 1);

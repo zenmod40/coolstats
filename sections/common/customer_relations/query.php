@@ -22,7 +22,6 @@ function coolstats_section_customer_relations(CoolStatsContext $ctx, array $para
     $p  = _DB_PREFIX_;
     $from = $params['date_from'];
     $to   = $params['date_to'];
-    $idShop = (int) Context::getContext()->shop->id;
 
     $valid        = CoolStatsHelpers::getOrderStateCondition('valid', 'o');
     $countryJoin  = CoolStatsHelpers::getCountryJoin(isset($params['country']) ? $params['country'] : null, 'o');
@@ -37,7 +36,7 @@ function coolstats_section_customer_relations(CoolStatsContext $ctx, array $para
     );
 
     // Compteurs sur une plage donnée
-    $counts = function ($f, $t) use ($db, $p, $valid, $countryJoin, $channelsJoin, $idShop, $hasRetract) {
+    $counts = function ($f, $t) use ($db, $p, $valid, $countryJoin, $channelsJoin, $hasRetract) {
         $fEsc = pSQL($f) . ' 00:00:00';
         $tEsc = pSQL($t) . ' 23:59:59';
         $orders = (int) $db->getValue("SELECT COUNT(o.id_order)
@@ -45,7 +44,7 @@ function coolstats_section_customer_relations(CoolStatsContext $ctx, array $para
             WHERE {$valid} AND o.date_add BETWEEN '{$fEsc}' AND '{$tEsc}'" . CoolStatsHelpers::shopRestriction('o'));
         $sav = (int) $db->getValue("SELECT COUNT(*)
             FROM {$p}customer_thread ct
-            WHERE ct.date_add BETWEEN '{$fEsc}' AND '{$tEsc}'" . ($idShop ? " AND ct.id_shop = {$idShop}" : ''));
+            WHERE ct.date_add BETWEEN '{$fEsc}' AND '{$tEsc}'" . CoolStatsHelpers::shopRestriction('ct'));
         $retract = null;
         if ($hasRetract) {
             $retract = (int) $db->getValue("SELECT COUNT(*)

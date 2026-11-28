@@ -1,5 +1,5 @@
 {function name=cs_highlight_prod h=null type=null}
-    <a href="{$h.bo_link}" target="_blank" class="d-flex align-items-center gap-3 text-decoration-none cs-highlight-prod">
+    <a href="{$h.bo_link|escape:'html':'UTF-8'}" target="_blank" rel="noopener" class="d-flex align-items-center gap-3 text-decoration-none cs-highlight-prod">
         {if $h.image}
             <img src="{$h.image}" alt="" class="rounded" style="width:48px;height:48px;object-fit:cover">
         {else}
@@ -69,7 +69,7 @@
                 <div class="cs-highlight-body">
                     {if $section_data.pairs}
                         <div class="d-flex align-items-center gap-2 small flex-wrap">
-                            <a href="{$section_data.pairs.product_a.bo_link}" target="_blank" class="d-flex align-items-center gap-2 text-decoration-none cs-highlight-prod">
+                            <a href="{$section_data.pairs.product_a.bo_link|escape:'html':'UTF-8'}" target="_blank" rel="noopener" class="d-flex align-items-center gap-2 text-decoration-none cs-highlight-prod">
                                 {if $section_data.pairs.product_a.image}
                                     <img src="{$section_data.pairs.product_a.image}" alt="" class="rounded" style="width:32px;height:32px;object-fit:cover">
                                 {else}
@@ -78,7 +78,7 @@
                                 <span class="text-truncate" style="max-width:100px" title="{$section_data.pairs.product_a.name|escape:'html':'UTF-8'}">{$section_data.pairs.product_a.name|escape:'html':'UTF-8'}</span>
                             </a>
                             <i class="bi bi-plus-lg text-muted"></i>
-                            <a href="{$section_data.pairs.product_b.bo_link}" target="_blank" class="d-flex align-items-center gap-2 text-decoration-none cs-highlight-prod">
+                            <a href="{$section_data.pairs.product_b.bo_link|escape:'html':'UTF-8'}" target="_blank" rel="noopener" class="d-flex align-items-center gap-2 text-decoration-none cs-highlight-prod">
                                 {if $section_data.pairs.product_b.image}
                                     <img src="{$section_data.pairs.product_b.image}" alt="" class="rounded" style="width:32px;height:32px;object-fit:cover">
                                 {else}

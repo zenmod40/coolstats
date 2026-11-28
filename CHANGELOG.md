@@ -15,6 +15,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - **Exports CSV protégés contre l'injection de formules.** Un nom de produit, une référence ou un EAN qui commence par `=`, `+`, `-` ou `@` pouvait être exécuté comme une formule à l'ouverture du fichier dans Excel. Ces valeurs sont maintenant précédées d'une apostrophe, dans l'export du top produits comme dans l'export de chaque tableau. Les nombres, négatifs compris, restent des nombres.
 - **Plus aucun appel externe depuis le dashboard.** Bootstrap, les icônes, Chart.js, SortableJS et les polices des thèmes sont livrés avec le module, au lieu d'être chargés depuis jsdelivr et Google Fonts. Le dashboard fonctionne sans ces services, et l'adresse IP de l'utilisateur ne leur est plus transmise.
 - **Matomo : le jeton ne suit plus les redirections.** Les appels du dashboard à Matomo refusent désormais une redirection, comme le faisait déjà le test de connexion : le jeton d'accès ne peut pas être renvoyé vers un autre serveur.
+- **Jeton Matomo et clé Google Analytics jamais réaffichés.** La page de configuration ne renvoie plus ces secrets au navigateur : le champ indique qu'une valeur est enregistrée, le laisser vide la garde, une case permet de l'effacer. Le test de connexion Matomo n'utilise le jeton enregistré que vers l'adresse enregistrée.
+- **Matomo : le jeton ne part que vers l'adresse saisie dans CoolStats.** L'adresse de CoolTrack sert à pré-remplir le formulaire et n'est plus reprise en cours de route. À la mise à jour, une boutique qui s'appuyait sur cette reprise reçoit l'adresse et le numéro de site de CoolTrack dans sa propre configuration.
+- **Onglet Modules ZM40 : liens en https uniquement, icônes chargées depuis zm40.com seulement** et plus du tout quand les appels réseau sont désactivés.
 
 ### Corrigé
 
@@ -29,6 +32,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - **Droits sous thirty bees et PrestaShop 1.6.** Les actions du dashboard suivent les droits du profil sur l'onglet, comme le reste du back-office.
 - **Erreur du serveur signalée comme telle.** Une erreur 500 affiche « Erreur du serveur » au lieu de passer pour une session expirée et de recharger la page.
 - **Index des connexions.** L'index que PrestaShop ou thirty bees crée déjà sur la date des connexions est reconnu, et le doublon créé par CoolStats est supprimé. Le bouton « Créer/vérifier l'index » n'enregistre plus la configuration en même temps, et la page rouvre l'onglet d'où il a été cliqué.
+- **Exclusion d'adresses IP du trafic natif.** Elle ne fonctionnait pas : PrestaShop enregistre l'adresse des visites sous forme de nombre, comparée jusqu'ici au texte saisi. Une adresse exacte ou une plage comme `192.168.*` est maintenant bien retirée des visites.
+- **Multi-boutique : contacts SAV de toutes les boutiques sélectionnées.** Les sections Relation client et Courbe des demandes SAV ne comptaient que la boutique courante quand un groupe ou toutes les boutiques étaient sélectionnés.
 
 ### Ajouté
 

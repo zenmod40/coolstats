@@ -70,7 +70,7 @@
                     <td class="text-end fw-bold">{$o.total|number_format:2:',':' '}&euro;</td>
                     <td><span class="cs-status-badge" style="background:{$o.status_color}20;color:{$o.status_color};border:1px solid {$o.status_color}40">{$o.status|escape:'html':'UTF-8'}</span></td>
                     <td class="small">{if $o.country_iso}<span class="text-muted">{$o.country_iso}</span>{else}—{/if}</td>
-                    <td class="text-end"><a href="{$o.bo_link}" target="_blank" class="cs-link" title="Voir la commande"><i class="bi bi-box-arrow-up-right"></i></a></td>
+                    <td class="text-end"><a href="{$o.bo_link|escape:'html':'UTF-8'}" target="_blank" rel="noopener" class="cs-link" title="Voir la commande"><i class="bi bi-box-arrow-up-right"></i></a></td>
                 </tr>
                 {/foreach}
             </tbody>

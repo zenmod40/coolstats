@@ -31,27 +31,35 @@ class CoolStatsNativeTrafficProvider implements CoolStatsTrafficProvider
     public function getLabel() { return 'PrestaShop natif (statsdata)'; }
 
     /**
-     * Retourne la condition WHERE pour exclure les IPs configurées.
-     * Vide si pas d'IPs ou pas de wildcard support.
+     * Condition WHERE excluant les IP configurées. PrestaShop range l'adresse dans
+     * connections.ip_address sous forme d'entier (ip2long) : on compare des entiers,
+     * et « 192.168.* » devient l'intervalle 192.168.0.0 – 192.168.255.255.
+     * ponytail: IPv4 seulement, comme la colonne de PrestaShop.
      */
     private function getIpExclusionWhere($alias = 'c')
     {
         $raw = trim((string) Configuration::get('COOLSTATS_EXCLUDED_IPS'));
         if ($raw === '') return '';
-        $lines = preg_split('/[\r\n,]+/', $raw);
         $conditions = array();
-        foreach ($lines as $ip) {
+        foreach (preg_split('/[\r\n,]+/', $raw) as $ip) {
             $ip = trim($ip);
-            if ($ip === '') continue;
-            // Support wildcard simple : 192.168.* → LIKE '192.168.%'
-            if (strpos($ip, '*') !== false) {
-                $like = pSQL(str_replace('*', '%', $ip));
-                $conditions[] = "{$alias}.ip_address NOT LIKE '{$like}'";
-            } else {
-                $conditions[] = "{$alias}.ip_address != '" . pSQL($ip) . "'";
+            // « 192.168.* » vaut « 192.168.*.* »
+            $parts = explode('.', $ip);
+            while (count($parts) < 4 && end($parts) === '*') {
+                $parts[] = '*';
             }
+            $ip = implode('.', $parts);
+            $lo = ip2long(str_replace('*', '0', $ip));
+            $hi = ip2long(str_replace('*', '255', $ip));
+            if ($ip === '' || $lo === false || $hi === false) continue;
+            $lo = sprintf('%u', $lo);
+            $hi = sprintf('%u', $hi);
+            $conditions[] = $lo === $hi
+                ? "{$alias}.ip_address <> {$lo}"
+                : "{$alias}.ip_address NOT BETWEEN {$lo} AND {$hi}";
         }
-        return $conditions ? ' AND (' . implode(' AND ', $conditions) . ')' : '';
+        // Les visites sans adresse (NULL) restent comptées.
+        return $conditions ? " AND ({$alias}.ip_address IS NULL OR (" . implode(' AND ', $conditions) . '))' : '';
     }
 
     public function isAvailable()

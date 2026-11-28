@@ -84,7 +84,7 @@
                         <td class="text-end">{$c.qty|number_format:0:',':' '}</td>
                         <td class="text-end fw-bold">{$c.value_ht|number_format:0:',':' '}&euro;</td>
                         <td class="text-nowrap">
-                            <a href="{$c.bo_link|escape:'html'}" target="_blank"
+                            <a href="{$c.bo_link|escape:'html'}" target="_blank" rel="noopener"
                                class="cs-abandon-action" title="Voir le panier dans le BO">
                                 <i class="bi bi-eye"></i>
                             </a>

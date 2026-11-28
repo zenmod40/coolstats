@@ -40,15 +40,12 @@ class CoolStatsMatomoTrafficProvider implements CoolStatsTrafficProvider
 
     private function getConfig()
     {
-        // Adresse et site laissés vides : repris de CoolTrack s'il envoie déjà les
-        // visites à Matomo. Le jeton, lui, reste propre à CoolStats.
-        $ct = self::coolTrackSettings();
-        $url = rtrim((string) Configuration::get('COOLSTATS_MATOMO_URL'), '/');
-        $siteId = (int) Configuration::get('COOLSTATS_MATOMO_SITE_ID');
+        // Rien n'est repris de CoolTrack à l'exécution : le jeton de CoolStats ne part
+        // que vers l'adresse enregistrée ici (le formulaire pré-remplit depuis CoolTrack).
         return array(
-            'url'     => $url !== '' || !$ct ? $url : $ct['url'],
+            'url'     => rtrim((string) Configuration::get('COOLSTATS_MATOMO_URL'), '/'),
             'token'   => (string) Configuration::get('COOLSTATS_MATOMO_TOKEN'),
-            'site_id' => $siteId > 0 || !$ct ? $siteId : $ct['site_id'],
+            'site_id' => (int) Configuration::get('COOLSTATS_MATOMO_SITE_ID'),
         );
     }
 

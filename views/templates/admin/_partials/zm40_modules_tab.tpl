@@ -26,7 +26,7 @@
                 {foreach from=$zm40_modules item=m}
                     <div class="zm40-eco-card{if $m.is_pro} zm40-eco-card-pro{/if}">
                         <div class="zm40-eco-card-head">
-                            {if $m.icon}<img class="zm40-eco-icon" src="{$m.icon|escape:'html':'UTF-8'}" alt="" loading="lazy">{/if}
+                            {if $m.icon}<img class="zm40-eco-icon" src="{$m.icon|escape:'html':'UTF-8'}" alt="" loading="lazy" referrerpolicy="no-referrer">{/if}
                             <div class="zm40-eco-titles">
                                 <span class="zm40-eco-name">{$m.name|escape:'html':'UTF-8'}</span>
                                 {if $m.tagline}<span class="zm40-eco-tagline">{$m.tagline|escape:'html':'UTF-8'}</span>{/if}

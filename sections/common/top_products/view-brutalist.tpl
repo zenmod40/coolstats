@@ -57,7 +57,7 @@
         {else}
             {assign var=cs_bar_pct value=($p.total_qty * 100) / $cs_top_max}
         {/if}
-        <a href="{$p.bo_link}" target="_blank" class="cs-top-brutal-row" title="{$p.name|escape:'html'}">
+        <a href="{$p.bo_link|escape:'html':'UTF-8'}" target="_blank" rel="noopener" class="cs-top-brutal-row" title="{$p.name|escape:'html'}">
             <span class="cs-top-brutal-rank">{$smarty.foreach.tploop.iteration}</span>
             <div class="cs-top-brutal-body">
                 <div class="cs-top-brutal-name">{$p.name|escape:'html':'UTF-8'}</div>

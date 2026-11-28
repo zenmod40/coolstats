@@ -578,7 +578,7 @@
 
     {* === META : mode détecté + accès dashboard === *}
     <div class="cs-config-meta">
-        <a href="{$cs_dashboard_link}" target="_blank" class="cs-config-link"><i class="icon-external-link"></i> Ouvrir le Dashboard</a>
+        <a href="{$cs_dashboard_link|escape:'html':'UTF-8'}" target="_blank" rel="noopener" class="cs-config-link"><i class="icon-external-link"></i> Ouvrir le Dashboard</a>
         {if $cs_mkp_modules|@count}
             <span class="cs-config-mode cs-config-mode--mkp" title="Vente directe + canaux marketplaces">Mode multi-canal</span>
         {else}
@@ -736,7 +736,8 @@
                 <div class="cs-form-row">
                     <div class="cs-form-label">Token d'authentification<small>Dans Matomo : roue dentée → Personnel → Sécurité → Jetons d'authentification → Créer un nouveau jeton</small></div>
                     <div class="cs-form-field">
-                        <input type="password" name="COOLSTATS_MATOMO_TOKEN" value="{$cs_config.COOLSTATS_MATOMO_TOKEN|escape:'html'}" class="cs-input" autocomplete="off" style="max-width:420px;font-family:monospace">
+                        <input type="password" name="COOLSTATS_MATOMO_TOKEN" value="" class="cs-input" autocomplete="new-password" style="max-width:420px;font-family:monospace"{if $cs_config.COOLSTATS_MATOMO_TOKEN_SET} placeholder="Jeton enregistré, laisser vide pour le garder" data-cs-saved="1"{/if}>
+                        {if $cs_config.COOLSTATS_MATOMO_TOKEN_SET}<label class="text-muted" style="display:block;margin-top:6px;font-weight:normal"><input type="checkbox" name="COOLSTATS_MATOMO_TOKEN_CLEAR" value="1"> Effacer le jeton enregistré</label>{/if}
                     </div>
                 </div>
                 <div class="cs-form-row">
@@ -795,7 +796,8 @@
                 <div class="cs-form-row">
                     <div class="cs-form-label">Clé Service Account (JSON)<small>Contenu complet du fichier .json téléchargé</small></div>
                     <div class="cs-form-field">
-                        <textarea name="COOLSTATS_GA4_SERVICE_ACCOUNT_JSON" id="cs-ga4-sa-json" class="cs-input" rows="6" style="font-family:monospace;font-size:11px;white-space:pre" placeholder='{ldelim}"type":"service_account","client_email":"...","private_key":"..."{rdelim}'>{$cs_config.COOLSTATS_GA4_SERVICE_ACCOUNT_JSON|escape:'html'}</textarea>
+                        <textarea name="COOLSTATS_GA4_SERVICE_ACCOUNT_JSON" id="cs-ga4-sa-json" class="cs-input" rows="6" style="font-family:monospace;font-size:11px;white-space:pre" placeholder={if $cs_config.COOLSTATS_GA4_JSON_SET}"Clé enregistrée, laisser vide pour la garder"{else}'{ldelim}"type":"service_account","client_email":"...","private_key":"..."{rdelim}'{/if}></textarea>
+                        {if $cs_config.COOLSTATS_GA4_JSON_SET}<label class="text-muted" style="display:block;margin-top:6px;font-weight:normal"><input type="checkbox" name="COOLSTATS_GA4_JSON_CLEAR" value="1"> Effacer la clé enregistrée</label>{/if}
                         <small class="text-muted">Le JSON est stocké en base — pensez aux droits d'accès admin. La clé privée ne quitte pas votre serveur.</small>
                     </div>
                 </div>
@@ -1363,7 +1365,7 @@
             var urlInput   = document.querySelector('input[name="COOLSTATS_MATOMO_URL"]');
             var tokenInput = document.querySelector('input[name="COOLSTATS_MATOMO_TOKEN"]');
             var siteInput  = document.querySelector('input[name="COOLSTATS_MATOMO_SITE_ID"]');
-            if (!urlInput.value || !tokenInput.value || !siteInput.value) {
+            if (!urlInput.value || (!tokenInput.value && !tokenInput.dataset.csSaved) || !siteInput.value) {
                 resultEl.innerHTML = '<span class="text-danger">Renseignez l\'URL, le token et le site ID avant de tester.</span>';
                 return;
             }

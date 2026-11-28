@@ -1736,7 +1736,7 @@
         orders.forEach(function (o) {
             html += '<div class="cs-return-order">';
             html += '<div class="cs-return-order-head">';
-            html += '<a href="' + o.bo_link + '" target="_blank" class="cs-return-order-ref fw-bold text-decoration-none"><i class="bi bi-receipt me-1"></i>Commande ' + escapeHtml(o.reference) + ' <i class="bi bi-box-arrow-up-right" style="font-size:10px"></i></a>';
+            html += '<a href="' + escapeHtml(o.bo_link) + '" target="_blank" rel="noopener" class="cs-return-order-ref fw-bold text-decoration-none"><i class="bi bi-receipt me-1"></i>Commande ' + escapeHtml(o.reference) + ' <i class="bi bi-box-arrow-up-right" style="font-size:10px"></i></a>';
             html += '<span class="text-muted small ms-2">' + escapeHtml(o.date) + '</span>';
             if (o.state) html += '<span class="badge cs-return-state ms-2">' + escapeHtml(o.state) + '</span>';
             html += '<span class="ms-auto small text-muted me-3">' + o.total_qty + ' art.</span>';
@@ -1751,7 +1751,7 @@
                 if (p.reference) ids += '<span class="text-muted">Réf:</span> ' + escapeHtml(p.reference);
                 if (p.ean13) ids += (ids ? ' · ' : '') + '<span class="text-muted">EAN:</span> ' + escapeHtml(p.ean13);
                 var nameCell = p.bo_link
-                    ? '<a href="' + p.bo_link + '" target="_blank" class="cs-link text-decoration-none">' + escapeHtml(p.name) + '</a>'
+                    ? '<a href="' + escapeHtml(p.bo_link) + '" target="_blank" rel="noopener" class="cs-link text-decoration-none">' + escapeHtml(p.name) + '</a>'
                     : escapeHtml(p.name);
                 html += '<tr>'
                     + '<td style="width:44px">' + img + '</td>'

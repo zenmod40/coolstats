@@ -296,7 +296,7 @@ class CoolStats extends Module
             . '      href += (href.indexOf("?") > -1 ? "&" : "?") + "lite_display=1";'
             . '      $(this).attr("href", href);'
             . '    }'
-            . '    $(this).attr("target", "_blank");'
+            . '    $(this).attr({target: "_blank", rel: "noopener"});'
             . '  });'
             . '});'
             . '</script>';
@@ -511,7 +511,11 @@ class CoolStats extends Module
             }
             Configuration::updateValue('COOLSTATS_TRAFFIC_PROVIDER', $tp);
             Configuration::updateValue('COOLSTATS_MATOMO_URL',     rtrim(trim((string) Tools::getValue('COOLSTATS_MATOMO_URL')), '/'));
-            Configuration::updateValue('COOLSTATS_MATOMO_TOKEN',   trim((string) Tools::getValue('COOLSTATS_MATOMO_TOKEN')));
+            // Secrets jamais réaffichés : champ vide = on garde l'enregistré, case cochée = on efface
+            $token = trim((string) Tools::getValue('COOLSTATS_MATOMO_TOKEN'));
+            if ($token !== '' || Tools::getValue('COOLSTATS_MATOMO_TOKEN_CLEAR')) {
+                Configuration::updateValue('COOLSTATS_MATOMO_TOKEN', $token);
+            }
             Configuration::updateValue('COOLSTATS_MATOMO_SITE_ID', max(0, (int) Tools::getValue('COOLSTATS_MATOMO_SITE_ID')));
             Configuration::updateValue('COOLSTATS_GA4_PROPERTY_ID', max(0, (int) Tools::getValue('COOLSTATS_GA4_PROPERTY_ID')));
             // Service account JSON : validation minimale (parsable + client_email présent)
@@ -521,7 +525,7 @@ class CoolStats extends Module
                 if (is_array($parsed) && !empty($parsed['client_email']) && !empty($parsed['private_key'])) {
                     Configuration::updateValue('COOLSTATS_GA4_SERVICE_ACCOUNT_JSON', $saJson);
                 }
-            } else {
+            } elseif (Tools::getValue('COOLSTATS_GA4_JSON_CLEAR')) {
                 Configuration::updateValue('COOLSTATS_GA4_SERVICE_ACCOUNT_JSON', '');
             }
 
@@ -595,10 +599,10 @@ class CoolStats extends Module
             'COOLSTATS_DASH_REPLACE'           => $this->dashReplaceEnabled(),
             'COOLSTATS_TRAFFIC_PROVIDER'       => Configuration::get('COOLSTATS_TRAFFIC_PROVIDER') ?: 'none',
             'COOLSTATS_MATOMO_URL'             => (string) Configuration::get('COOLSTATS_MATOMO_URL'),
-            'COOLSTATS_MATOMO_TOKEN'           => (string) Configuration::get('COOLSTATS_MATOMO_TOKEN'),
+            'COOLSTATS_MATOMO_TOKEN_SET'       => (string) Configuration::get('COOLSTATS_MATOMO_TOKEN') !== '',
             'COOLSTATS_MATOMO_SITE_ID'         => (int) Configuration::get('COOLSTATS_MATOMO_SITE_ID'),
             'COOLSTATS_GA4_PROPERTY_ID'        => (int) Configuration::get('COOLSTATS_GA4_PROPERTY_ID'),
-            'COOLSTATS_GA4_SERVICE_ACCOUNT_JSON' => (string) Configuration::get('COOLSTATS_GA4_SERVICE_ACCOUNT_JSON'),
+            'COOLSTATS_GA4_JSON_SET'           => (string) Configuration::get('COOLSTATS_GA4_SERVICE_ACCOUNT_JSON') !== '',
             'COOLSTATS_GOAL_REVENUE'           => (float) Configuration::get('COOLSTATS_GOAL_REVENUE'),
             'COOLSTATS_GOAL_ORDERS'            => (int)   Configuration::get('COOLSTATS_GOAL_ORDERS'),
             'COOLSTATS_VISUAL_THEME'           => Configuration::get('COOLSTATS_VISUAL_THEME') ?: 'aurora',

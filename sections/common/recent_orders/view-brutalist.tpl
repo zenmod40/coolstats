@@ -54,7 +54,7 @@
             <tbody>
                 {foreach from=$section_data.orders item=o}
                 <tr>
-                    <td><a href="{$o.bo_link}" target="_blank" class="cs-orders-brutal-ref">{$o.reference|escape:'html':'UTF-8'}</a></td>
+                    <td><a href="{$o.bo_link|escape:'html':'UTF-8'}" target="_blank" rel="noopener" class="cs-orders-brutal-ref">{$o.reference|escape:'html':'UTF-8'}</a></td>
                     <td>{$o.customer|escape:'html':'UTF-8'}</td>
                     <td class="cs-orders-brutal-date">{$o.date}</td>
                     <td>{$o.payment|escape:'html':'UTF-8'}</td>

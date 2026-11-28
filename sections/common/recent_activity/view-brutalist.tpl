@@ -9,7 +9,7 @@
     {if $section_data.items|@count}
     <div class="cs-activity-brutal-list">
         {foreach from=$section_data.items item=act name=actloop}
-        <a href="{$act.bo_link}" target="_blank" class="cs-activity-brutal-item{if $smarty.foreach.actloop.index >= 5} cs-activity-hidden{/if}">
+        <a href="{$act.bo_link|escape:'html':'UTF-8'}" target="_blank" rel="noopener" class="cs-activity-brutal-item{if $smarty.foreach.actloop.index >= 5} cs-activity-hidden{/if}">
             <span class="cs-activity-brutal-ref">{$act.reference|escape:'html':'UTF-8'}</span>
             <span class="cs-activity-brutal-id">#{$act.id_order}</span>
             <span class="cs-activity-brutal-customer">{$act.customer|escape:'html':'UTF-8'}</span>

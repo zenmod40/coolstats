@@ -35,7 +35,7 @@
         {foreach from=$section_data.top_abandoned item=t name=ab}
         {* La ligne reste un lien vers le panier ; la corbeille est à côté, jamais dans le lien. *}
         <div class="cs-abandoned-brutal-row" data-cs-cart-row="{$t.id_cart|intval}">
-        {if $t.bo_link}<a href="{$t.bo_link}" target="_blank" class="cs-abandoned-brutal-cart">
+        {if $t.bo_link}<a href="{$t.bo_link|escape:'html':'UTF-8'}" target="_blank" rel="noopener" class="cs-abandoned-brutal-cart">
         {else}<div class="cs-abandoned-brutal-cart">{/if}
             <span class="cs-abandoned-brutal-r">{$smarty.foreach.ab.iteration|string_format:'%02d'}</span>
             <span class="cs-abandoned-brutal-n">{$t.customer|escape:'html':'UTF-8'}</span>

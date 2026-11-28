@@ -29,7 +29,7 @@ if (class_exists('Zm40CommonCst', false)) {
 
 class Zm40CommonCst
 {
-    const VERSION   = '1.4';
+    const VERSION   = '1.5';
     const SITE      = 'https://zm40.com';
     const FEED_URL  = 'https://zm40.com/feed/modules-v2.json'; // v2 : OS + Pro avec metadata enrichi
     const GH_ORG    = 'zenmod40';
@@ -78,7 +78,8 @@ class Zm40CommonCst
      */
     public static function withUtm($url, $campaign, $medium = 'ecosystem')
     {
-        if ($url === '') {
+        // Liens venus du feed : https seulement (ni javascript:, ni http en clair).
+        if (stripos($url, 'https://') !== 0) {
             return '';
         }
         $q = 'utm_source=module&utm_medium=' . rawurlencode($medium) . '&utm_campaign=' . rawurlencode($campaign);
@@ -284,7 +285,8 @@ class Zm40CommonCst
                 'name'          => isset($m['name']) ? (string) $m['name'] : $slug,
                 'tagline'       => isset($m['tagline']) ? (string) $m['tagline'] : '',
                 'url'           => self::withUtm($url, $excludeSlug, 'ecosystem'),
-                'icon'          => isset($m['icon']) ? (string) $m['icon'] : '',
+                // Icône chargée depuis zm40.com seulement, et pas du tout si le réseau est coupé.
+                'icon'          => isset($m['icon']) && self::isNetEnabled() && strpos((string) $m['icon'], self::SITE . '/') === 0 ? (string) $m['icon'] : '',
                 'github'        => $github !== '' ? self::withUtm($github, $excludeSlug, 'ecosystem') : '',
                 'installed'     => $installed,
                 'configure_url' => $configureUrl,

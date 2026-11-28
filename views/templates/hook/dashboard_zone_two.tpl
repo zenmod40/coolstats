@@ -31,7 +31,7 @@
     {if $cs_dash_kerawen_alert}
     <div class="alert alert-danger" style="margin:0 0 10px">
         <strong>Incohérence détectée dans les données caisse Kerawen.</strong>
-        <a href="{$cs_dash_link|escape:'html':'UTF-8'}&amp;lite_display=1#cs-kerawen-check" target="_blank">Voir le contrôle</a>
+        <a href="{$cs_dash_link|escape:'html':'UTF-8'}&amp;lite_display=1#cs-kerawen-check" target="_blank" rel="noopener">Voir le contrôle</a>
     </div>
     {/if}
     <div class="row">

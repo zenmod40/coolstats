@@ -1157,6 +1157,12 @@ class AdminCoolStatsController extends ModuleAdminController
         $url     = rtrim(trim((string) Tools::getValue('matomo_url')), '/');
         $token   = trim((string) Tools::getValue('matomo_token'));
         $siteId  = (int) Tools::getValue('matomo_site');
+        // Champ jeton laissé vide = jeton enregistré, mais seulement vers l'adresse
+        // enregistrée : sinon on pourrait l'envoyer vers un serveur de son choix.
+        $savedUrl = rtrim((string) Configuration::get('COOLSTATS_MATOMO_URL'), '/');
+        if ($token === '' && $savedUrl !== '' && $url === $savedUrl) {
+            $token = (string) Configuration::get('COOLSTATS_MATOMO_TOKEN');
+        }
 
         if ($url === '' || $token === '' || $siteId <= 0) {
             echo json_encode(array('ok' => false, 'error' => 'Paramètres manquants'));
