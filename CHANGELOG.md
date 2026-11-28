@@ -7,6 +7,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Sécurité
 
+- **Noms du catalogue échappés dans tous les thèmes.** Dans le back-office, PrestaShop n'échappe pas les variables des gabarits : un nom de produit piégé (guillemet suivi d'un attribut HTML, accepté par PrestaShop 9 ou écrit directement en base par un import) pouvait exécuter du script chez l'admin qui ouvrait le dashboard, via le bloc « Souvent vendus ensemble ». Noms et références de produits, états de commande, moyens de paiement, transporteur, catégorie du résumé Cozy et nom de marque sont maintenant échappés partout.
+- **Test de connexion Matomo : le jeton ne passe plus dans l'adresse.** Il part dans le corps d'une requête POST, donc ni dans les journaux du serveur ou d'un proxy, ni dans la console du navigateur. La connexion de test se fait en IPv4, la seule famille d'adresses contrôlée : une adresse IPv6 interne ne peut plus servir de repli.
+- **Actions qui modifient en POST uniquement.** Changer de thème ou réinitialiser ses sections ne se déclenche plus par un simple lien.
+- **Recherche de produit limitée aux boutiques de l'employé** en multi-boutique.
+- **Export CSV en latin1** : la protection contre les formules s'applique après la conversion d'encodage, qui pouvait transformer un caractère voisin en `=`.
 - **Exports CSV protégés contre l'injection de formules.** Un nom de produit, une référence ou un EAN qui commence par `=`, `+`, `-` ou `@` pouvait être exécuté comme une formule à l'ouverture du fichier dans Excel. Ces valeurs sont maintenant précédées d'une apostrophe, dans l'export du top produits comme dans l'export de chaque tableau. Les nombres, négatifs compris, restent des nombres.
 - **Plus aucun appel externe depuis le dashboard.** Bootstrap, les icônes, Chart.js, SortableJS et les polices des thèmes sont livrés avec le module, au lieu d'être chargés depuis jsdelivr et Google Fonts. Le dashboard fonctionne sans ces services, et l'adresse IP de l'utilisateur ne leur est plus transmise.
 - **Matomo : le jeton ne suit plus les redirections.** Les appels du dashboard à Matomo refusent désormais une redirection, comme le faisait déjà le test de connexion : le jeton d'accès ne peut pas être renvoyé vers un autre serveur.

@@ -5,7 +5,7 @@
             {if $h.image}<img src="{$h.image}" alt="">{else}▢{/if}
         </div>
         <div class="cs-hl-brutal-prod-body">
-            <div class="cs-hl-brutal-prod-name" title="{$h.name|escape:'html'}">{$h.name}</div>
+            <div class="cs-hl-brutal-prod-name" title="{$h.name|escape:'html'}">{$h.name|escape:'html':'UTF-8'}</div>
             <div class="cs-hl-brutal-prod-meta">
                 {if $h.reference}{l s='Réf' mod='coolstats'}. {$h.reference|escape:'html':'UTF-8'} · {/if}
                 <strong>{$h.qty} {l s='vendus' mod='coolstats'}</strong>
@@ -44,7 +44,7 @@
                         {if $section_data.watch.image}<img src="{$section_data.watch.image}" alt="">{else}▢{/if}
                     </div>
                     <div class="cs-hl-brutal-prod-body">
-                        <div class="cs-hl-brutal-prod-name" title="{$section_data.watch.name|escape:'html'}">{$section_data.watch.name}</div>
+                        <div class="cs-hl-brutal-prod-name" title="{$section_data.watch.name|escape:'html'}">{$section_data.watch.name|escape:'html':'UTF-8'}</div>
                         <div class="cs-hl-brutal-prod-meta">
                             <strong>{$section_data.watch.qty} {l s='unités' mod='coolstats'}</strong>
                             · <span class="cs-hl-brutal-growth-bad">{$section_data.watch.return_rate}% {l s='retour' mod='coolstats'}</span>
@@ -66,7 +66,7 @@
                 <div class="cs-hl-brutal-prod">
                     <div class="cs-hl-brutal-prod-img">🛒</div>
                     <div class="cs-hl-brutal-prod-body">
-                        <div class="cs-hl-brutal-prod-name">{$section_data.pairs.product_a.name} + {$section_data.pairs.product_b.name}</div>
+                        <div class="cs-hl-brutal-prod-name">{$section_data.pairs.product_a.name|escape:'html':'UTF-8'} + {$section_data.pairs.product_b.name|escape:'html':'UTF-8'}</div>
                         <div class="cs-hl-brutal-prod-meta">
                             <strong>{$section_data.pairs.count} {if $section_data.pairs.count > 1}{l s='commandes' mod='coolstats'}{else}{l s='commande' mod='coolstats'}{/if}</strong>
                             · {l s='co-occurrence forte' mod='coolstats'}

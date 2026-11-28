@@ -8,7 +8,7 @@
             <a href="{$act.bo_link}" target="_blank" class="cs-activity-ref">{$act.reference|escape:'html':'UTF-8'}</a>
             <small class="text-muted cs-activity-id">#{$act.id_order}</small>
             <span class="cs-activity-customer">{$act.customer|escape:'html':'UTF-8'}</span>
-            <span class="cs-activity-state" style="background:{$act.state_color}20;color:{$act.state_color};border:1px solid {$act.state_color}40">{$act.state_name}</span>
+            <span class="cs-activity-state" style="background:{$act.state_color}20;color:{$act.state_color};border:1px solid {$act.state_color}40">{$act.state_name|escape:'html':'UTF-8'}</span>
             <small class="text-muted cs-activity-time">{$act.time}</small>
         </div>
         {/foreach}

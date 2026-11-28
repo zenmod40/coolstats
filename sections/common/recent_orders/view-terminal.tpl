@@ -55,7 +55,7 @@
                     <td class="cs-orders-term-payment">{$o.payment|escape:'html':'UTF-8'}</td>
                     <td class="cs-orders-term-date">{$o.date}</td>
                     <td class="text-end cs-orders-term-amount">{$o.total|number_format:2:',':' '}&euro;</td>
-                    <td><span class="cs-orders-term-status cs-orders-term-status--{$o.kind}">{$o.status}</span></td>
+                    <td><span class="cs-orders-term-status cs-orders-term-status--{$o.kind}">{$o.status|escape:'html':'UTF-8'}</span></td>
                     <td class="cs-orders-term-country">{if $o.country_iso}{$o.country_iso}{else}—{/if}</td>
                     <td class="cs-orders-term-action"><a href="{$o.bo_link}" target="_blank" title="{l s='Ouvrir' mod='coolstats'}">↗</a></td>
                 </tr>

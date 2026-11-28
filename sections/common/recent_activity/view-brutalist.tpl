@@ -13,7 +13,7 @@
             <span class="cs-activity-brutal-ref">{$act.reference|escape:'html':'UTF-8'}</span>
             <span class="cs-activity-brutal-id">#{$act.id_order}</span>
             <span class="cs-activity-brutal-customer">{$act.customer|escape:'html':'UTF-8'}</span>
-            <span class="cs-activity-brutal-state cs-activity-brutal-state-{$act.kind}">{$act.state_name}</span>
+            <span class="cs-activity-brutal-state cs-activity-brutal-state-{$act.kind}">{$act.state_name|escape:'html':'UTF-8'}</span>
             <span class="cs-activity-brutal-time">{$act.time}</span>
         </a>
         {/foreach}

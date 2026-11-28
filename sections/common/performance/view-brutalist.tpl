@@ -20,7 +20,7 @@
             {/if}
         </div>
         <div class="cs-carriers-brutal-stat">
-            <div class="cs-carriers-brutal-v">{if !empty($section_data.top_carrier)}{$section_data.top_carrier}{else}—{/if}</div>
+            <div class="cs-carriers-brutal-v">{if !empty($section_data.top_carrier)}{$section_data.top_carrier|escape:'html':'UTF-8'}{else}—{/if}</div>
             <div class="cs-carriers-brutal-l">{l s='Transporteur favori' mod='coolstats'}</div>
             {if empty($section_data.top_carrier)}
             <div class="cs-carriers-brutal-sub">{l s='Renseignez vos numéros de suivi' mod='coolstats'}</div>

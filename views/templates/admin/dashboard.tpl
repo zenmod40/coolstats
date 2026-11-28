@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{$cs_brand_name} Dashboard</title>
+    <title>{$cs_brand_name|escape:'html':'UTF-8'} Dashboard</title>
     {* Bibliothèques et polices livrées avec le module : aucun appel à un CDN ni à Google Fonts. *}
     <link href="{$cs_module_path}views/lib/bootstrap/bootstrap.min.css?v={$cs_asset_ver|escape:'url'}" rel="stylesheet">
     <link href="{$cs_module_path}views/lib/bootstrap-icons/bootstrap-icons.min.css?v={$cs_asset_ver|escape:'url'}" rel="stylesheet">
@@ -72,7 +72,7 @@
                 {if $cs_visual_theme == 'editorial'}
                     <span class="cs-ed-masthead-kicker">{l s='Le rapport trimestriel' mod='coolstats'}</span>
                 {/if}
-                <h1>{$cs_brand_name}{if $cs_visual_theme == 'brutalist'}!{/if}</h1>
+                <h1>{$cs_brand_name|escape:'html':'UTF-8'}{if $cs_visual_theme == 'brutalist'}!{/if}</h1>
                 {if $cs_visual_theme == 'cozy' && $cs_employee_firstname}
                     <small class="text-secondary cs-greeting">{l s='Bonjour %s · voici vos stats' sprintf=[$cs_employee_firstname] mod='coolstats'} ☕</small>
                 {/if}
@@ -205,9 +205,9 @@
 
     <footer class="cs-footer text-center text-muted small py-3">
         {if $cs_visual_theme == 'terminal'}
-            <span class="cs-footer-prompt">$</span> {$cs_brand_name} v{$cs_version} · <a href="{$cs_zm40_url}" target="_blank" rel="noopener" style="color:var(--cs-accent);text-decoration:underline">ZM40</a> · <a href="{$cs_zm40_url}" target="_blank" rel="noopener" style="color:var(--cs-accent);text-decoration:underline">découvrir nos modules</a>
+            <span class="cs-footer-prompt">$</span> {$cs_brand_name|escape:'html':'UTF-8'} v{$cs_version} · <a href="{$cs_zm40_url}" target="_blank" rel="noopener" style="color:var(--cs-accent);text-decoration:underline">ZM40</a> · <a href="{$cs_zm40_url}" target="_blank" rel="noopener" style="color:var(--cs-accent);text-decoration:underline">découvrir nos modules</a>
         {else}
-            {$cs_brand_name} v{$cs_version} &middot; <a href="{$cs_zm40_url}" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">ZM40</a> &middot; <a href="{$cs_zm40_url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor">découvrir nos modules</a>
+            {$cs_brand_name|escape:'html':'UTF-8'} v{$cs_version} &middot; <a href="{$cs_zm40_url}" target="_blank" rel="noopener" style="color:inherit;font-weight:600;text-decoration:none;border-bottom:1px dotted currentColor">ZM40</a> &middot; <a href="{$cs_zm40_url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px dotted currentColor">découvrir nos modules</a>
         {/if}
     </footer>
 

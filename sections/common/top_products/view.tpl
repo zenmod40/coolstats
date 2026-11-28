@@ -80,7 +80,7 @@
                         <a href="{$p.bo_link}" target="_blank" class="small text-decoration-none cs-link" title="{$p.name|escape:'html':'UTF-8'}">{$p.name|escape:'html':'UTF-8'}</a>
                     </td>
                     <td class="small text-muted text-nowrap">{$p.reference|escape:'html':'UTF-8'}</td>
-                    <td class="small text-muted text-nowrap">{$p.ean13}</td>
+                    <td class="small text-muted text-nowrap">{$p.ean13|escape:'html':'UTF-8'}</td>
                     <td class="text-end fw-bold small">{$p.total_qty}</td>
                     <td class="text-end fw-bold small">{$p.total_revenue|number_format:0:',':' '}&euro;</td>
                 </tr>

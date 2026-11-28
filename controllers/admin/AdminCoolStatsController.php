@@ -646,6 +646,9 @@ class AdminCoolStatsController extends ModuleAdminController
     private function ajaxResetSections()
     {
         header('Content-Type: application/json');
+        if (!$this->requirePost()) {
+            die();
+        }
         $ok = CoolStatsPrefs::resetCurrent();
         echo json_encode(array('ok' => (bool) $ok));
         die();
@@ -658,7 +661,7 @@ class AdminCoolStatsController extends ModuleAdminController
     private function ajaxSetVisualTheme()
     {
         header('Content-Type: application/json');
-        if (!$this->checkAjaxAccess('edit')) {
+        if (!$this->requirePost() || !$this->checkAjaxAccess('edit')) {
             die();
         }
         $theme = (string) Tools::getValue('theme');
@@ -678,6 +681,20 @@ class AdminCoolStatsController extends ModuleAdminController
      * exigent en plus le droit adéquat sur l'onglet (CST-02, CST-03).
      * Répond 403 en JSON et renvoie false si le droit manque.
      */
+    /**
+     * Les actions qui modifient n'acceptent que le POST : un simple lien (GET),
+     * même ouvert via la page « jeton invalide » de PrestaShop, ne les déclenche pas.
+     */
+    private function requirePost()
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            return true;
+        }
+        http_response_code(405);
+        echo json_encode(array('ok' => false, 'success' => false, 'error' => 'POST requis', 'message' => 'POST requis'));
+        return false;
+    }
+
     private function checkAjaxAccess($perm)
     {
         // PrestaShop 1.7+ : access() ; thirty bees et PrestaShop 1.6 : droits du profil sur l'onglet (tabAccess).
@@ -710,6 +727,8 @@ class AdminCoolStatsController extends ModuleAdminController
         $idLang = (int) $this->context->language->id;
         $idShop = (int) $this->context->shop->id;
         $like = '%' . pSQL($term) . '%';
+        // Multi-boutique : seulement les produits des boutiques du contexte de l'employé.
+        $shopIds = implode(',', array_map('intval', Shop::getContextListShopID())) ?: (int) $idShop;
         $imageJoin = CoolStatsHelpers::getProductImageJoin('p.id_product', 'imgc');
 
         $rows = $db->executeS("SELECT
@@ -719,6 +738,7 @@ class AdminCoolStatsController extends ModuleAdminController
             pl.name,
             imgc.id_image
         FROM {$p}product p
+        INNER JOIN {$p}product_shop pshop ON pshop.id_product = p.id_product AND pshop.id_shop IN ({$shopIds})
         LEFT JOIN {$p}product_lang pl ON pl.id_product = p.id_product AND pl.id_lang = {$idLang} AND pl.id_shop = {$idShop}
         LEFT JOIN {$p}product_attribute pa ON pa.id_product = p.id_product
         {$imageJoin}
@@ -1019,10 +1039,11 @@ class AdminCoolStatsController extends ModuleAdminController
         $writeRow = function ($row) use ($out, $sep, $encoding) {
             // Un nom, une référence ou un EAN qui commence par = + - @ serait exécuté
             // comme une formule par Excel : apostrophe devant (les nombres sont épargnés).
-            $row = array_map(array('CoolStatsHelpers', 'csvSafe'), $row);
+            // Conversion d'abord : la translittération latin1 peut produire un = (depuis ＝ par exemple).
             if ($encoding === 'latin1') {
                 $row = array_map(function ($v) { return @iconv('UTF-8', 'ISO-8859-1//TRANSLIT', (string) $v); }, $row);
             }
+            $row = array_map(array('CoolStatsHelpers', 'csvSafe'), $row);
             fputcsv($out, $row, $sep);
         };
 
@@ -1124,6 +1145,12 @@ class AdminCoolStatsController extends ModuleAdminController
     private function ajaxTestMatomo()
     {
         header('Content-Type: application/json');
+        // Le jeton n'est accepté que dans le corps d'un POST, jamais dans l'adresse.
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            echo json_encode(array('ok' => false, 'error' => 'POST requis'));
+            return;
+        }
         if (!$this->checkAjaxAccess('edit')) {
             return;
         }
@@ -1174,6 +1201,9 @@ class AdminCoolStatsController extends ModuleAdminController
                     'ignore_errors' => true,
                     'user_agent'    => 'CoolStats/1.0 PrestaShop module',
                 ),
+                // Connexion en IPv4, la seule famille d'adresses vérifiée plus haut :
+                // une adresse IPv6 interne (::1, fd00::) ne peut pas servir de repli.
+                'socket' => array('bindto' => '0:0'),
             ));
             $raw = @file_get_contents($url . '/index.php', false, $ctx);
             return $raw === false ? null : json_decode($raw, true);

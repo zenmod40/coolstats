@@ -12,9 +12,9 @@
                         {if $section_data.star.image}<img src="{$section_data.star.image}" alt="">{else}★{/if}
                     </div>
                     <div class="cs-hl-term-info">
-                        <div class="cs-hl-term-name">{$section_data.star.name}</div>
+                        <div class="cs-hl-term-name">{$section_data.star.name|escape:'html':'UTF-8'}</div>
                         <div class="cs-hl-term-meta">
-                            {if $section_data.star.reference}{l s='REF' mod='coolstats'}: <span class="cs-hl-term-ref">{$section_data.star.reference}</span> · {/if}
+                            {if $section_data.star.reference}{l s='REF' mod='coolstats'}: <span class="cs-hl-term-ref">{$section_data.star.reference|escape:'html':'UTF-8'}</span> · {/if}
                             <span class="cs-hl-term-emph">{$section_data.star.qty} {l s='vendus' mod='coolstats'}</span>
                             {if $section_data.star.growth != 0}
                             · <span class="cs-hl-term-growth{if $section_data.star.growth < 0} cs-hl-term-growth--bad{/if}">{if $section_data.star.growth > 0}▲ +{else}▼ {/if}{$section_data.star.growth}% {l s='vs N-1' mod='coolstats'}</span>
@@ -41,7 +41,7 @@
                         {if $section_data.watch.image}<img src="{$section_data.watch.image}" alt="">{else}⚠{/if}
                     </div>
                     <div class="cs-hl-term-info">
-                        <div class="cs-hl-term-name">{$section_data.watch.name}</div>
+                        <div class="cs-hl-term-name">{$section_data.watch.name|escape:'html':'UTF-8'}</div>
                         <div class="cs-hl-term-meta">
                             <span class="cs-hl-term-emph">{$section_data.watch.qty} {l s='unités' mod='coolstats'}</span>
                             · <span class="cs-hl-term-growth--bad">{$section_data.watch.return_rate}% {l s='retour' mod='coolstats'}</span>
@@ -66,12 +66,12 @@
                     <div class="cs-hl-term-thumb">
                         {if $section_data.pairs.product_a.image}<img src="{$section_data.pairs.product_a.image}" alt="">{else}▢{/if}
                     </div>
-                    <span class="cs-hl-term-pair-name" title="{$section_data.pairs.product_a.name|escape:'html'}">{$section_data.pairs.product_a.name}</span>
+                    <span class="cs-hl-term-pair-name" title="{$section_data.pairs.product_a.name|escape:'html'}">{$section_data.pairs.product_a.name|escape:'html':'UTF-8'}</span>
                     <span class="cs-hl-term-pair-plus">+</span>
                     <div class="cs-hl-term-thumb">
                         {if $section_data.pairs.product_b.image}<img src="{$section_data.pairs.product_b.image}" alt="">{else}▢{/if}
                     </div>
-                    <span class="cs-hl-term-pair-name" title="{$section_data.pairs.product_b.name|escape:'html'}">{$section_data.pairs.product_b.name}</span>
+                    <span class="cs-hl-term-pair-name" title="{$section_data.pairs.product_b.name|escape:'html'}">{$section_data.pairs.product_b.name|escape:'html':'UTF-8'}</span>
                     <span class="cs-hl-term-pair-count">{$section_data.pairs.count} {l s='cmd' mod='coolstats'}</span>
                 {else}
                     <div class="cs-hl-term-empty">

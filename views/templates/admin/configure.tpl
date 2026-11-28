@@ -573,7 +573,7 @@
                 <div class="cs-config-version">Dashboard de statistiques v{$cs_module_version}</div>
             </div>
         </div>
-        <span class="cs-config-shop">{$cs_shop_name}</span>
+        <span class="cs-config-shop">{$cs_shop_name|escape:'html':'UTF-8'}</span>
     </div>
 
     {* === META : mode détecté + accès dashboard === *}
@@ -607,7 +607,7 @@
        La validation HTML5 d'un champ caché (ex. URL Matomo, nombre hors min/max)
        déclenche « invalid form control is not focusable » et peut bloquer la
        sauvegarde. La validation est faite côté serveur (casts, clamps, whitelists). *}
-    <form method="post" action="{$cs_form_action}" novalidate>
+    <form method="post" action="{$cs_form_action|escape:'html':'UTF-8'}" novalidate>
         <input type="hidden" name="submitCoolStatsConfig" value="1">
         <input type="hidden" name="cs_tab" id="cs-active-tab" value="{$cs_active_tab|escape:'html':'UTF-8'}">
 
@@ -1369,24 +1369,22 @@
             }
             resultEl.innerHTML = '<span class="text-muted"><i class="icon-refresh"></i> Test en cours…</span>';
             matomoTestBtn.disabled = true;
+            // Jeton dans le corps d'un POST : jamais dans l'adresse, donc ni dans les
+            // journaux du serveur ou d'un proxy, ni dans la console.
             var params = new URLSearchParams({
-                action:       'testMatomo',
                 matomo_url:   urlInput.value,
                 matomo_token: tokenInput.value,
                 matomo_site:  siteInput.value
             });
-            var url = '{$cs_ajax_link nofilter}&' + params.toString();
-            console.log('[CoolStats] Test Matomo URL:', url);
-            fetch(url, { method: 'GET', credentials: 'same-origin' })
+            var url = '{$cs_ajax_link nofilter}&action=testMatomo';
+            fetch(url, { method: 'POST', body: params, credentials: 'same-origin' })
                 .then(function (r) {
-                    console.log('[CoolStats] HTTP status:', r.status, r.statusText);
                     return r.text().then(function (txt) {
                         return { status: r.status, body: txt };
                     });
                 })
                 .then(function (res) {
                     matomoTestBtn.disabled = false;
-                    console.log('[CoolStats] Réponse brute:', res);
                     var data = null;
                     try { data = JSON.parse(res.body); } catch (e) {}
                     if (data && data.ok) {

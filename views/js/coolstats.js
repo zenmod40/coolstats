@@ -2384,7 +2384,7 @@
             url.searchParams.set('ajax', '1');
             url.searchParams.set('action', 'setVisualTheme');
             url.searchParams.set('theme', theme);
-            fetch(url.toString())
+            fetch(url.toString(), { method: 'POST' })
                 .then(csParseJson)
                 .then(function (d) {
                     if (d && d.ok) { window.location.reload(); return; }

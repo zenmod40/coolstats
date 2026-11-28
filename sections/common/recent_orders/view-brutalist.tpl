@@ -58,7 +58,7 @@
                     <td>{$o.customer|escape:'html':'UTF-8'}</td>
                     <td class="cs-orders-brutal-date">{$o.date}</td>
                     <td>{$o.payment|escape:'html':'UTF-8'}</td>
-                    <td><span class="cs-activity-brutal-state cs-activity-brutal-state-{$o.kind}">{$o.status}</span></td>
+                    <td><span class="cs-activity-brutal-state cs-activity-brutal-state-{$o.kind}">{$o.status|escape:'html':'UTF-8'}</span></td>
                     <td class="cs-orders-brutal-country">{if $o.country_iso}{$o.country_iso}{else}—{/if}</td>
                     <td><span class="cs-orders-brutal-total">{$o.total|number_format:2:',':' '}&euro;</span></td>
                 </tr>

@@ -13,7 +13,7 @@
         {assign var=cs_pct value=($b.orders * 100) / $cs_pay_total}
         <div class="cs-payment-brutal-row">
             <div class="cs-payment-brutal-line">
-                <span class="cs-payment-brutal-label">{$b.label}</span>
+                <span class="cs-payment-brutal-label">{$b.label|escape:'html':'UTF-8'}</span>
                 <span class="cs-payment-brutal-right">
                     <span class="cs-payment-brutal-amt">{$b.revenue|number_format:2:',':' '}&euro;</span>
                     <span class="cs-payment-brutal-pct">{$cs_pct|string_format:'%.1f'}%</span>

@@ -193,7 +193,8 @@ function coolstats_section_kpi(CoolStatsContext $ctx, array $params)
             GROUP BY c.id_category
             ORDER BY qty DESC");
         if ($catRow && !empty($catRow['name'])) {
-            $dominantCategory = mb_strtolower((string) $catRow['name'], 'UTF-8');
+            // Échappé une fois ici : le texte est affiché tel quel (nofilter) dans le thème Cozy.
+            $dominantCategory = htmlspecialchars(mb_strtolower((string) $catRow['name'], 'UTF-8'), ENT_QUOTES, 'UTF-8');
         }
     }
 
@@ -217,7 +218,7 @@ function coolstats_section_kpi(CoolStatsContext $ctx, array $params)
         } else {
             $narrative .= '.';
             if ($dominantCategory) {
-                $narrative .= '<br>Catégorie dominante : <strong>' . htmlspecialchars($dominantCategory, ENT_QUOTES, 'UTF-8') . '</strong>.';
+                $narrative .= '<br>Catégorie dominante : <strong>' . $dominantCategory . '</strong>.';
             }
         }
     }

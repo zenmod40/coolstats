@@ -75,7 +75,7 @@
                                 {else}
                                     <div class="rounded bg-secondary d-flex align-items-center justify-content-center" style="width:32px;height:32px"><i class="bi bi-image text-muted small"></i></div>
                                 {/if}
-                                <span class="text-truncate" style="max-width:100px" title="{$section_data.pairs.product_a.name}">{$section_data.pairs.product_a.name}</span>
+                                <span class="text-truncate" style="max-width:100px" title="{$section_data.pairs.product_a.name|escape:'html':'UTF-8'}">{$section_data.pairs.product_a.name|escape:'html':'UTF-8'}</span>
                             </a>
                             <i class="bi bi-plus-lg text-muted"></i>
                             <a href="{$section_data.pairs.product_b.bo_link}" target="_blank" class="d-flex align-items-center gap-2 text-decoration-none cs-highlight-prod">
@@ -84,7 +84,7 @@
                                 {else}
                                     <div class="rounded bg-secondary d-flex align-items-center justify-content-center" style="width:32px;height:32px"><i class="bi bi-image text-muted small"></i></div>
                                 {/if}
-                                <span class="text-truncate" style="max-width:100px" title="{$section_data.pairs.product_b.name}">{$section_data.pairs.product_b.name}</span>
+                                <span class="text-truncate" style="max-width:100px" title="{$section_data.pairs.product_b.name|escape:'html':'UTF-8'}">{$section_data.pairs.product_b.name|escape:'html':'UTF-8'}</span>
                             </a>
                             <span class="badge cs-badge-accent ms-auto"><strong>{$section_data.pairs.count}</strong> cmd</span>
                         </div>
